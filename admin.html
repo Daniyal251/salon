@@ -4,659 +4,535 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nails On — Админ-панель</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{
---bg:#0e0b0d;--bg2:#161214;--card:#1c181a;--border:#2a2527;--border-h:#3a3537;
---blush:#c8919a;--blush-light:#dab0b7;--gold:#c9a96e;--cream:#f5ede6;
---text:#e8e0e3;--text2:#a09498;--white:#fff;
---green:#4ade80;--yellow:#facc15;--red:#f87171;--blue:#60a5fa;
---radius:16px;--radius-sm:10px;--radius-pill:50px;
-}
-body{font-family:'Manrope',sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh}
-h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:600;color:var(--cream)}
+:root{--bg:#f7f5f2;--bg2:#efeae5;--dark:#1a1517;--card:#fff;--border:#e8e2dc;--blush:#b8707a;--blush-l:#d4a0a8;--blush-p:#f5e6e8;--rose:#c8848e;--gold:#b8956a;--green:#5a9e6f;--green-l:#e8f5ec;--red:#c45c5c;--red-l:#fce8e8;--orange:#c49a3c;--orange-l:#fdf4e3;--blue:#5a7ec4;--blue-l:#e8eef8;--text:#2a2325;--text2:#7a7073;--text3:#a89a9e;--white:#fff;--r:12px;--r-lg:16px;--r-pill:50px;--font:'DM Sans',system-ui,sans-serif;--shadow:0 2px 12px rgba(26,21,23,.06);--shadow-lg:0 8px 32px rgba(26,21,23,.1)}
+html{font-size:15px}
+body{font-family:var(--font);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;min-height:100vh}
 a{color:inherit;text-decoration:none}
+
+/* ===== LOGIN ===== */
+.login-wrap{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .5s,visibility .5s}
+.login-wrap.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.login-box{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:48px 40px;max-width:400px;width:100%;text-align:center;box-shadow:var(--shadow-lg)}
+.login-box h1{font-size:1.6rem;font-weight:700;margin-bottom:4px}
+.login-box .sub{font-size:.85rem;color:var(--text2);margin-bottom:28px}
+.login-fg{margin-bottom:14px;text-align:left}
+.login-fg label{display:block;font-size:.7rem;font-weight:600;color:var(--text3);margin-bottom:5px;letter-spacing:.06em;text-transform:uppercase}
+.login-fg input{width:100%;padding:12px 16px;border:1.5px solid var(--border);border-radius:var(--r);font-size:.9rem;font-family:var(--font);background:var(--bg);color:var(--text);transition:border-color .3s}
+.login-fg input:focus{outline:none;border-color:var(--blush)}
+.login-err{font-size:.78rem;color:var(--red);margin-bottom:12px;min-height:18px}
+.login-btn{width:100%;padding:13px;background:var(--blush);color:var(--white);border:none;border-radius:var(--r-pill);font-size:.88rem;font-weight:600;cursor:pointer;font-family:var(--font);transition:all .3s}
+.login-btn:hover{background:var(--rose)}
+.login-hint{font-size:.72rem;color:var(--text3);margin-top:16px;line-height:1.5}
+
+/* ===== LAYOUT ===== */
+.app{display:flex;min-height:100vh;opacity:0;pointer-events:none;transition:opacity .5s}
+.app.active{opacity:1;pointer-events:all}
+
 /* Sidebar */
-.sidebar{width:240px;background:var(--bg2);border-right:1px solid var(--border);padding:24px 16px;display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;z-index:50;transition:transform .3s}
-.sidebar-brand{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--blush);font-weight:700;padding:0 8px 24px;border-bottom:1px solid var(--border);margin-bottom:16px}
-.sidebar-brand small{display:block;font-family:'Manrope',sans-serif;font-size:.65rem;color:var(--text2);font-weight:400;margin-top:2px;letter-spacing:.05em}
-.nav-section{font-size:.65rem;color:var(--text2);text-transform:uppercase;letter-spacing:.1em;padding:8px;margin-top:8px}
-.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-sm);cursor:pointer;transition:all .2s;font-size:.85rem;color:var(--text2);margin-bottom:2px}
-.nav-item:hover{background:rgba(200,145,154,.06);color:var(--text)}
-.nav-item.active{background:rgba(200,145,154,.1);color:var(--blush);font-weight:600}
-.nav-item svg{width:18px;height:18px;flex-shrink:0}
-.sidebar-footer{margin-top:auto;padding-top:16px;border-top:1px solid var(--border)}
+.sidebar{width:240px;background:var(--dark);color:var(--white);display:flex;flex-direction:column;position:fixed;top:0;bottom:0;left:0;z-index:50;transition:transform .3s}
+.sb-brand{padding:24px 20px 20px;font-size:1.2rem;font-weight:700;border-bottom:1px solid rgba(255,255,255,.08)}
+.sb-brand span{color:var(--blush)}
+.sb-nav{flex:1;padding:12px 8px;display:flex;flex-direction:column;gap:2px}
+.sb-link{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;font-size:.85rem;font-weight:500;color:rgba(255,255,255,.5);cursor:pointer;transition:all .2s;border:none;background:none;width:100%;text-align:left;font-family:var(--font)}
+.sb-link:hover{color:rgba(255,255,255,.8);background:rgba(255,255,255,.05)}
+.sb-link.active{color:var(--white);background:var(--blush)}
+.sb-link svg{width:18px;height:18px;flex-shrink:0}
+.sb-footer{padding:16px 20px;border-top:1px solid rgba(255,255,255,.08);font-size:.72rem;color:rgba(255,255,255,.3)}
+.sb-logout{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;font-size:.82rem;color:rgba(255,255,255,.4);cursor:pointer;border:none;background:none;font-family:var(--font);transition:all .2s;width:100%;margin-bottom:8px}
+.sb-logout:hover{color:var(--red);background:rgba(255,255,255,.05)}
+
 /* Main */
-.main{margin-left:240px;flex:1;padding:24px 32px;min-height:100vh}
-.main-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
-.main-header h1{font-size:1.8rem}
-.header-actions{display:flex;gap:10px;align-items:center}
-.btn{padding:10px 20px;border-radius:var(--radius-pill);font-size:.82rem;font-weight:600;border:none;cursor:pointer;
-transition:all .3s;font-family:'Manrope',sans-serif;display:inline-flex;align-items:center;gap:6px}
-.btn-pink{background:var(--blush);color:var(--bg)}
-.btn-pink:hover{background:var(--blush-light);transform:translateY(-1px)}
-.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
-.btn-ghost:hover{border-color:var(--blush);color:var(--blush)}
-.btn-sm{padding:6px 14px;font-size:.75rem}
-/* Stats */
-.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
-.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;transition:all .3s}
-.stat-card:hover{border-color:var(--blush)}
-.stat-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.stat-card-header span{font-size:.75rem;color:var(--text2)}
-.stat-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
-.stat-icon.pink{background:rgba(200,145,154,.12)}
-.stat-icon.gold{background:rgba(201,169,110,.12)}
-.stat-icon.green{background:rgba(74,222,128,.12)}
-.stat-icon.blue{background:rgba(96,165,250,.12)}
-.stat-card .value{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--cream)}
-.stat-card .label{font-size:.75rem;color:var(--text2);margin-top:2px}
-.stat-change{font-size:.72rem;padding:2px 8px;border-radius:var(--radius-pill);display:inline-flex;align-items:center;gap:2px;margin-top:8px}
-.stat-change.up{background:rgba(74,222,128,.1);color:var(--green)}
-.stat-change.down{background:rgba(248,113,113,.1);color:var(--red)}
+.main{margin-left:240px;flex:1;padding:24px 32px 32px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.topbar h1{font-size:1.6rem;font-weight:700}
+.topbar-right{display:flex;gap:10px;align-items:center}
+.top-btn{padding:9px 20px;border-radius:var(--r-pill);font-size:.8rem;font-weight:600;border:1.5px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-family:var(--font);transition:all .3s;display:flex;align-items:center;gap:6px}
+.top-btn:hover{border-color:var(--blush);color:var(--blush)}
+.top-btn.primary{background:var(--blush);color:var(--white);border-color:var(--blush)}
+.top-btn.primary:hover{background:var(--rose)}
+
+/* Cards */
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:22px;transition:all .3s}
+.stat:hover{border-color:var(--blush);box-shadow:var(--shadow)}
+.stat-label{font-size:.72rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.stat-val{font-size:1.8rem;font-weight:700;color:var(--text);line-height:1.2}
+.stat-sub{font-size:.72rem;color:var(--text3);margin-top:4px}
+.stat-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;margin-bottom:10px}
+
 /* Table */
-.panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:24px}
-.panel-header{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--border)}
-.panel-header h3{font-size:1.2rem}
-.panel-tabs{display:flex;gap:4px}
-.panel-tab{padding:6px 14px;border-radius:var(--radius-pill);font-size:.75rem;cursor:pointer;transition:all .2s;
-color:var(--text2);background:transparent;border:1px solid transparent;font-family:'Manrope',sans-serif}
-.panel-tab.active,.panel-tab:hover{background:rgba(200,145,154,.1);color:var(--blush);border-color:rgba(200,145,154,.2)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;margin-bottom:20px}
+.card-head{padding:18px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
+.card-head h3{font-size:1rem;font-weight:700}
+.card-filters{display:flex;gap:6px;flex-wrap:wrap}
+.pill{padding:6px 16px;border-radius:var(--r-pill);font-size:.72rem;font-weight:600;cursor:pointer;
+border:1.5px solid var(--border);background:transparent;color:var(--text2);font-family:var(--font);transition:all .2s}
+.pill.active,.pill:hover{border-color:var(--blush);color:var(--blush);background:var(--blush-p)}
 table{width:100%;border-collapse:collapse}
-th{text-align:left;padding:12px 24px;font-size:.72rem;color:var(--text2);text-transform:uppercase;letter-spacing:.08em;
-font-weight:600;border-bottom:1px solid var(--border);background:rgba(0,0,0,.2)}
-td{padding:14px 24px;font-size:.85rem;border-bottom:1px solid var(--border)}
-tr:hover td{background:rgba(200,145,154,.03)}
+th{text-align:left;font-size:.68rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;padding:12px 18px;border-bottom:1px solid var(--border);background:var(--bg)}
+td{padding:14px 18px;font-size:.85rem;border-bottom:1px solid var(--border);vertical-align:middle}
 tr:last-child td{border-bottom:none}
-.client-name{font-weight:600;color:var(--cream)}
-.client-phone{font-size:.78rem;color:var(--text2)}
-.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:var(--radius-pill);font-size:.7rem;font-weight:600}
-.badge-confirmed{background:rgba(74,222,128,.1);color:var(--green)}
-.badge-pending{background:rgba(250,204,21,.1);color:var(--yellow)}
-.badge-cancelled{background:rgba(248,113,113,.1);color:var(--red)}
-.badge-done{background:rgba(96,165,250,.1);color:var(--blue)}
-.action-btns{display:flex;gap:6px}
-.action-btn{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:transparent;
-color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;font-size:.8rem}
-.action-btn:hover{border-color:var(--blush);color:var(--blush)}
-.action-btn.danger:hover{border-color:var(--red);color:var(--red)}
-/* Services Manager */
-.services-list{padding:16px 24px}
-.service-row{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:var(--radius-sm);
-border:1px solid var(--border);margin-bottom:8px;transition:all .2s}
-.service-row:hover{border-color:var(--blush)}
-.service-row-info h4{font-family:'Manrope',sans-serif;font-size:.88rem;font-weight:600;color:var(--cream)}
-.service-row-info p{font-size:.75rem;color:var(--text2);margin-top:2px}
-.service-row-price{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--blush);margin-right:16px}
-/* Grid layout */
-.grid-2{display:grid;grid-template-columns:2fr 1fr;gap:24px}
-/* Quick actions */
-.quick-grid{padding:20px 24px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.quick-btn{padding:14px;border-radius:var(--radius-sm);border:1px solid var(--border);background:transparent;
-color:var(--text);cursor:pointer;font-size:.82rem;font-weight:500;transition:all .2s;
-font-family:'Manrope',sans-serif;text-align:left;display:flex;align-items:center;gap:8px}
-.quick-btn:hover{border-color:var(--blush);color:var(--blush);background:rgba(200,145,154,.04)}
-/* Search */
-.search-box{position:relative}
-.search-box input{width:220px;padding:8px 16px 8px 36px;border-radius:var(--radius-pill);border:1px solid var(--border);
-background:var(--card);color:var(--text);font-size:.82rem;font-family:'Manrope',sans-serif;transition:border-color .3s}
-.search-box input:focus{outline:none;border-color:var(--blush)}
-.search-box svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--text2)}
+tr:hover td{background:rgba(184,112,122,.02)}
+.badge{display:inline-flex;padding:3px 10px;border-radius:var(--r-pill);font-size:.68rem;font-weight:600;letter-spacing:.02em}
+.badge-green{background:var(--green-l);color:var(--green)}
+.badge-orange{background:var(--orange-l);color:var(--orange)}
+.badge-red{background:var(--red-l);color:var(--red)}
+.badge-blue{background:var(--blue-l);color:var(--blue)}
+.badge-blush{background:var(--blush-p);color:var(--blush)}
+.tbl-actions{display:flex;gap:4px}
+.tbl-btn{padding:5px 10px;border-radius:8px;font-size:.7rem;font-weight:600;border:1px solid var(--border);
+background:transparent;cursor:pointer;font-family:var(--font);transition:all .2s;color:var(--text2)}
+.tbl-btn:hover{border-color:var(--blush);color:var(--blush)}
+.tbl-btn.del{color:var(--red);border-color:transparent}.tbl-btn.del:hover{background:var(--red-l)}
+.search-box{padding:6px 14px;border:1.5px solid var(--border);border-radius:var(--r-pill);font-size:.8rem;
+font-family:var(--font);background:var(--bg);color:var(--text);width:220px;transition:border-color .3s}
+.search-box:focus{outline:none;border-color:var(--blush)}
+
 /* Sections */
-.page-section{display:none}
-.page-section.active{display:block}
+.page{display:none}.page.active{display:block}
+
 /* Modal */
-.admin-modal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);
+.adm-modal-bg{position:fixed;inset:0;z-index:200;background:rgba(26,21,23,.4);backdrop-filter:blur(6px);
 display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all .3s;padding:20px}
-.admin-modal.open{opacity:1;visibility:visible}
-.admin-modal-content{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:32px;
-max-width:480px;width:100%;position:relative;max-height:90vh;overflow-y:auto}
-.admin-modal-content h3{font-size:1.4rem;margin-bottom:16px}
-.form-group{margin-bottom:14px}
-.form-group label{display:block;font-size:.75rem;color:var(--text2);margin-bottom:5px;font-weight:500}
-.form-group input,.form-group select,.form-group textarea{width:100%;padding:10px 14px;background:var(--bg);
-border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--cream);font-size:.85rem;
-font-family:'Manrope',sans-serif;transition:border-color .3s}
-.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--blush)}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.modal-actions{display:flex;gap:10px;margin-top:20px;justify-content:flex-end}
-/* Clients */
-.client-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:12px;transition:all .2s}
-.client-card:hover{border-color:var(--blush)}
-.client-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.client-card h4{font-family:'Manrope',sans-serif;font-weight:600;color:var(--cream)}
-.client-card .visits{font-size:.75rem;color:var(--text2)}
-.client-meta{display:flex;gap:16px;font-size:.78rem;color:var(--text2)}
+.adm-modal-bg.open{opacity:1;visibility:visible}
+.adm-modal{background:var(--card);border-radius:var(--r-lg);padding:32px;max-width:480px;width:100%;max-height:85vh;overflow-y:auto;box-shadow:var(--shadow-lg)}
+.adm-modal h3{font-size:1.15rem;font-weight:700;margin-bottom:20px}
+.mfg{margin-bottom:12px}
+.mfg label{display:block;font-size:.68rem;font-weight:600;color:var(--text3);margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em}
+.mfg input,.mfg select,.mfg textarea{width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:var(--r);font-size:.85rem;font-family:var(--font);background:var(--bg);color:var(--text);transition:border-color .3s}
+.mfg input:focus,.mfg select:focus,.mfg textarea:focus{outline:none;border-color:var(--blush)}
+.mfg textarea{resize:vertical;min-height:60px}
+.mfg-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modal-btns{display:flex;gap:8px;margin-top:18px}
+.modal-btns .top-btn{flex:1;justify-content:center}
+
+/* Quick actions */
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.quick{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:22px;text-align:center;cursor:pointer;transition:all .3s}
+.quick:hover{border-color:var(--blush);transform:translateY(-2px);box-shadow:var(--shadow)}
+.quick-icon{font-size:1.6rem;margin-bottom:8px}
+.quick h4{font-size:.85rem;font-weight:600;margin-bottom:2px}
+.quick p{font-size:.72rem;color:var(--text2)}
+
+/* Settings */
+.settings-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:28px;margin-bottom:16px}
+.settings-card h3{font-size:1rem;font-weight:700;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.setting-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--bg2)}
+.setting-row:last-child{border:none}
+.setting-info h4{font-size:.88rem;font-weight:600}
+.setting-info p{font-size:.75rem;color:var(--text2)}
+.toggle{width:44px;height:24px;background:var(--border);border-radius:12px;position:relative;cursor:pointer;transition:background .3s;flex-shrink:0}
+.toggle.on{background:var(--blush)}
+.toggle::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;background:var(--white);border-radius:50%;transition:transform .3s;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.toggle.on::after{transform:translateX(20px)}
+
 /* Responsive */
-.mob-toggle{display:none;position:fixed;top:12px;left:12px;z-index:60;width:40px;height:40px;border-radius:10px;
-background:var(--card);border:1px solid var(--border);color:var(--cream);cursor:pointer;
-align-items:center;justify-content:center;font-size:1.2rem}
+.mob-toggle{display:none;position:fixed;top:16px;left:16px;z-index:60;background:var(--dark);color:var(--white);border:none;border-radius:10px;padding:10px;cursor:pointer}
 @media(max-width:900px){
-.sidebar{transform:translateX(-100%)}
-.sidebar.open{transform:translateX(0)}
-.main{margin-left:0}
-.mob-toggle{display:flex}
-.stats-grid{grid-template-columns:1fr 1fr}
-.grid-2{grid-template-columns:1fr}
+.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}
+.mob-toggle{display:block}
+.main{margin-left:0;padding:20px 16px;padding-top:60px}
+.stat-grid{grid-template-columns:1fr 1fr}
+.quick-grid{grid-template-columns:1fr}
+.mfg-row{grid-template-columns:1fr}
 }
-@media(max-width:600px){
-.stats-grid{grid-template-columns:1fr}
-.main{padding:16px}
-.main-header{flex-direction:column;gap:12px;align-items:flex-start}
-.form-row{grid-template-columns:1fr}
-}
+@media(max-width:560px){.stat-grid{grid-template-columns:1fr}}
+
+/* Empty state */
+.empty{padding:40px;text-align:center;color:var(--text3)}.empty-icon{font-size:2rem;margin-bottom:8px}.empty p{font-size:.85rem}
 </style>
 </head>
 <body>
 
-<!-- Mobile Toggle -->
-<button class="mob-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+<!-- LOGIN SCREEN -->
+<div class="login-wrap" id="loginWrap">
+<div class="login-box">
+<h1>Nails On</h1>
+<p class="sub">Панель управления салоном</p>
+<div class="login-fg">
+<label>Логин</label>
+<input type="text" id="loginUser" placeholder="admin" autofocus>
+</div>
+<div class="login-fg">
+<label>Пароль</label>
+<input type="password" id="loginPass" placeholder="Введите пароль">
+</div>
+<div class="login-err" id="loginErr"></div>
+<button class="login-btn" onclick="doLogin()">Войти</button>
+<p class="login-hint">Логин: <b>admin</b> / Пароль: <b>nailson2024</b><br>Измените пароль после первого входа в настройках</p>
+</div>
+</div>
 
+<!-- MOBILE TOGGLE -->
+<button class="mob-toggle" id="mobToggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+
+<!-- APP -->
+<div class="app" id="app">
 <!-- Sidebar -->
 <aside class="sidebar" id="sidebar">
-<div class="sidebar-brand">Nails On<small>Админ-панель</small></div>
-<div class="nav-section">Основное</div>
-<div class="nav-item active" data-page="dashboard" onclick="switchPage(this,'dashboard')">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+<div class="sb-brand">Nails <span>On</span></div>
+<nav class="sb-nav">
+<button class="sb-link active" data-page="dashboard" onclick="goPage('dashboard',this)">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
 Дашборд
-</div>
-<div class="nav-item" data-page="bookings" onclick="switchPage(this,'bookings')">
+</button>
+<button class="sb-link" data-page="bookings" onclick="goPage('bookings',this)">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
 Записи
-</div>
-<div class="nav-item" data-page="clients" onclick="switchPage(this,'clients')">
+</button>
+<button class="sb-link" data-page="clients" onclick="goPage('clients',this)">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
 Клиенты
-</div>
-<div class="nav-section">Управление</div>
-<div class="nav-item" data-page="services" onclick="switchPage(this,'services')">
+</button>
+<button class="sb-link" data-page="services" onclick="goPage('services',this)">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
 Услуги
-</div>
-<div class="nav-item" data-page="masters" onclick="switchPage(this,'masters')">
+</button>
+<button class="sb-link" data-page="masters" onclick="goPage('masters',this)">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
 Мастера
-</div>
-<div class="sidebar-footer">
-<div class="nav-item" onclick="window.open('index.html','_blank')">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
-Открыть сайт
-</div>
-</div>
+</button>
+<button class="sb-link" data-page="settings" onclick="goPage('settings',this)">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+Настройки
+</button>
+</nav>
+<button class="sb-logout" onclick="doLogout()">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+Выйти
+</button>
+<div class="sb-footer">Nails On Admin v2.0</div>
 </aside>
 
 <!-- Main Content -->
 <main class="main">
 
-<!-- Dashboard -->
-<div class="page-section active" id="page-dashboard">
-<div class="main-header">
-<h1>Дашборд</h1>
-<div class="header-actions">
-<div class="search-box">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-<input type="text" placeholder="Поиск...">
+<!-- DASHBOARD -->
+<div class="page active" id="pg-dashboard">
+<div class="topbar"><h1>Дашборд</h1><div class="topbar-right"><button class="top-btn primary" onclick="openModal('booking')">+ Новая запись</button></div></div>
+<div class="stat-grid">
+<div class="stat"><div class="stat-icon" style="background:var(--blush-p)">📅</div><div class="stat-label">Записей сегодня</div><div class="stat-val" id="stToday">0</div><div class="stat-sub">подтверждённых</div></div>
+<div class="stat"><div class="stat-icon" style="background:var(--green-l)">💰</div><div class="stat-label">Выручка за неделю</div><div class="stat-val" id="stRevenue">0 ₽</div><div class="stat-sub">ожидаемая</div></div>
+<div class="stat"><div class="stat-icon" style="background:var(--blue-l)">👥</div><div class="stat-label">Новых клиентов</div><div class="stat-val" id="stNew">0</div><div class="stat-sub">за месяц</div></div>
+<div class="stat"><div class="stat-icon" style="background:var(--orange-l)">⭐</div><div class="stat-label">Средний чек</div><div class="stat-val" id="stAvg">0 ₽</div><div class="stat-sub">за последние 30 дней</div></div>
 </div>
-<button class="btn btn-pink" onclick="openModal('booking')">+ Новая запись</button>
-</div>
-</div>
-<div class="stats-grid">
-<div class="stat-card">
-<div class="stat-card-header"><span>Сегодня</span><div class="stat-icon pink">💅</div></div>
-<div class="value">12</div>
-<div class="label">Записей</div>
-<div class="stat-change up">↑ 20% vs вчера</div>
-</div>
-<div class="stat-card">
-<div class="stat-card-header"><span>Неделя</span><div class="stat-icon gold">💰</div></div>
-<div class="value">287K</div>
-<div class="label">Выручка ₽</div>
-<div class="stat-change up">↑ 12% vs прошл.</div>
-</div>
-<div class="stat-card">
-<div class="stat-card-header"><span>Месяц</span><div class="stat-icon green">👥</div></div>
-<div class="value">48</div>
-<div class="label">Новых клиентов</div>
-<div class="stat-change up">↑ 8%</div>
-</div>
-<div class="stat-card">
-<div class="stat-card-header"><span>Средний</span><div class="stat-icon blue">📊</div></div>
-<div class="value">3 450</div>
-<div class="label">Средний чек ₽</div>
-<div class="stat-change down">↓ 3%</div>
-</div>
-</div>
-<div class="grid-2">
-<div class="panel">
-<div class="panel-header">
-<h3>Ближайшие записи</h3>
-<div class="panel-tabs">
-<button class="panel-tab active">Сегодня</button>
-<button class="panel-tab">Завтра</button>
-<button class="panel-tab">Неделя</button>
-</div>
-</div>
-<table>
-<thead><tr><th>Клиент</th><th>Услуга</th><th>Время</th><th>Мастер</th><th>Статус</th><th></th></tr></thead>
-<tbody id="dashBookings"></tbody>
-</table>
-</div>
-<div>
-<div class="panel">
-<div class="panel-header"><h3>Быстрые действия</h3></div>
 <div class="quick-grid">
-<button class="quick-btn" onclick="openModal('booking')">📅 Новая запись</button>
-<button class="quick-btn" onclick="openModal('client')">👤 Новый клиент</button>
-<button class="quick-btn" onclick="openModal('service')">💅 Добавить услугу</button>
-<button class="quick-btn" onclick="switchPage(document.querySelector('[data-page=bookings]'),'bookings')">📋 Все записи</button>
+<div class="quick" onclick="openModal('booking')"><div class="quick-icon">📝</div><h4>Новая запись</h4><p>Добавить клиента</p></div>
+<div class="quick" onclick="goPage('clients',document.querySelector('[data-page=clients]'))"><div class="quick-icon">👥</div><h4>Клиентская база</h4><p>Просмотр и поиск</p></div>
+<div class="quick" onclick="window.open('https://n371586.yclients.com/','_blank')"><div class="quick-icon">🔗</div><h4>YCLIENTS</h4><p>Открыть CRM</p></div>
 </div>
-</div>
-<div class="panel" style="margin-top:24px">
-<div class="panel-header"><h3>Филиалы</h3></div>
-<div style="padding:20px 24px">
-<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)">
-<div><strong style="color:var(--cream);font-size:.88rem">Карла Маркса, 18</strong><br><span style="font-size:.75rem;color:var(--text2)">6 записей сегодня</span></div>
-<span class="badge badge-confirmed">Открыт</span>
-</div>
-<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0">
-<div><strong style="color:var(--cream);font-size:.88rem">Чернышевского, 28</strong><br><span style="font-size:.75rem;color:var(--text2)">6 записей сегодня</span></div>
-<span class="badge badge-confirmed">Открыт</span>
-</div>
-</div>
-</div>
-</div>
+<div class="card">
+<div class="card-head"><h3>Ближайшие записи</h3></div>
+<table><thead><tr><th>Время</th><th>Клиент</th><th>Услуга</th><th>Мастер</th><th>Филиал</th><th>Статус</th></tr></thead>
+<tbody id="dashTbl"></tbody></table>
 </div>
 </div>
 
-<!-- Bookings -->
-<div class="page-section" id="page-bookings">
-<div class="main-header">
-<h1>Записи</h1>
-<div class="header-actions">
-<div class="search-box">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-<input type="text" placeholder="Поиск по имени/телефону..." oninput="filterBookings(this.value)">
-</div>
-<button class="btn btn-pink" onclick="openModal('booking')">+ Новая запись</button>
-</div>
-</div>
-<div class="panel">
-<div class="panel-header">
-<h3>Все записи</h3>
-<div class="panel-tabs">
-<button class="panel-tab active" onclick="filterByStatus(this,'all')">Все</button>
-<button class="panel-tab" onclick="filterByStatus(this,'confirmed')">Подтверждённые</button>
-<button class="panel-tab" onclick="filterByStatus(this,'pending')">Ожидают</button>
-<button class="panel-tab" onclick="filterByStatus(this,'done')">Завершённые</button>
-</div>
-</div>
-<table>
-<thead><tr><th>Клиент</th><th>Телефон</th><th>Услуга</th><th>Дата/Время</th><th>Мастер</th><th>Филиал</th><th>Статус</th><th></th></tr></thead>
-<tbody id="allBookings"></tbody>
-</table>
+<!-- BOOKINGS -->
+<div class="page" id="pg-bookings">
+<div class="topbar"><h1>Записи</h1><div class="topbar-right"><input class="search-box" placeholder="Поиск по имени/телефону..." id="bkSearch" oninput="renderBookings()"><button class="top-btn primary" onclick="openModal('booking')">+ Новая запись</button></div></div>
+<div class="card">
+<div class="card-head"><h3 id="bkCount">Все записи</h3><div class="card-filters" id="bkFilters"></div></div>
+<table><thead><tr><th>Дата/Время</th><th>Клиент</th><th>Телефон</th><th>Услуга</th><th>Мастер</th><th>Филиал</th><th>Статус</th><th>Действия</th></tr></thead>
+<tbody id="bkTbl"></tbody></table>
 </div>
 </div>
 
-<!-- Clients -->
-<div class="page-section" id="page-clients">
-<div class="main-header">
-<h1>Клиенты</h1>
-<div class="header-actions">
-<div class="search-box">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-<input type="text" placeholder="Поиск клиента..." oninput="filterClients(this.value)">
-</div>
-<button class="btn btn-pink" onclick="openModal('client')">+ Новый клиент</button>
-</div>
-</div>
-<div class="panel">
-<table>
-<thead><tr><th>Имя</th><th>Телефон</th><th>Instagram</th><th>Визиты</th><th>Последний визит</th><th>Общая сумма</th><th></th></tr></thead>
-<tbody id="allClients"></tbody>
-</table>
+<!-- CLIENTS -->
+<div class="page" id="pg-clients">
+<div class="topbar"><h1>Клиенты</h1><div class="topbar-right"><input class="search-box" placeholder="Поиск..." id="clSearch" oninput="renderClients()"><button class="top-btn primary" onclick="openModal('client')">+ Добавить</button></div></div>
+<div class="card">
+<div class="card-head"><h3 id="clCount">Все клиенты</h3></div>
+<table><thead><tr><th>Имя</th><th>Телефон</th><th>Instagram</th><th>Визитов</th><th>Последний</th><th>Потрачено</th><th>Действия</th></tr></thead>
+<tbody id="clTbl"></tbody></table>
 </div>
 </div>
 
-<!-- Services -->
-<div class="page-section" id="page-services">
-<div class="main-header">
-<h1>Услуги</h1>
-<button class="btn btn-pink" onclick="openModal('service')">+ Добавить услугу</button>
-</div>
-<div class="panel">
-<div class="panel-header"><h3>Каталог услуг</h3></div>
-<div class="services-list" id="servicesList"></div>
+<!-- SERVICES -->
+<div class="page" id="pg-services">
+<div class="topbar"><h1>Услуги</h1><div class="topbar-right"><button class="top-btn primary" onclick="openModal('service')">+ Добавить</button></div></div>
+<div class="card">
+<div class="card-head"><h3 id="svcCount">Все услуги</h3><div class="card-filters" id="svcFilters"></div></div>
+<table><thead><tr><th>Название</th><th>Категория</th><th>Цена</th><th>Прим.</th><th>Действия</th></tr></thead>
+<tbody id="svcTbl"></tbody></table>
 </div>
 </div>
 
-<!-- Masters -->
-<div class="page-section" id="page-masters">
-<div class="main-header">
-<h1>Мастера</h1>
-<button class="btn btn-pink" onclick="openModal('master')">+ Добавить мастера</button>
+<!-- MASTERS -->
+<div class="page" id="pg-masters">
+<div class="topbar"><h1>Мастера</h1><div class="topbar-right"><button class="top-btn primary" onclick="openModal('master')">+ Добавить</button></div></div>
+<div class="card">
+<table><thead><tr><th>Имя</th><th>Категория</th><th>Специализация</th><th>Филиал</th><th>Записей сегодня</th><th>Действия</th></tr></thead>
+<tbody id="msTbl"></tbody></table>
 </div>
-<div class="panel">
-<table>
-<thead><tr><th>Мастер</th><th>Категория</th><th>Специализация</th><th>Филиал</th><th>Записей сегодня</th><th></th></tr></thead>
-<tbody id="allMasters"></tbody>
-</table>
+</div>
+
+<!-- SETTINGS -->
+<div class="page" id="pg-settings">
+<div class="topbar"><h1>Настройки</h1></div>
+<div class="settings-card">
+<h3>🔐 Безопасность</h3>
+<div class="mfg"><label>Текущий пароль</label><input type="password" id="setOldPass"></div>
+<div class="mfg"><label>Новый пароль</label><input type="password" id="setNewPass"></div>
+<div class="mfg"><label>Подтвердите новый пароль</label><input type="password" id="setNewPass2"></div>
+<button class="top-btn primary" onclick="changePass()" style="margin-top:8px">Сменить пароль</button>
+<div id="passMsg" style="font-size:.78rem;margin-top:8px;min-height:20px"></div>
+</div>
+<div class="settings-card">
+<h3>⚙️ Общие настройки</h3>
+<div class="setting-row"><div class="setting-info"><h4>Уведомления в Telegram</h4><p>Отправлять уведомления о новых записях</p></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+<div class="setting-row"><div class="setting-info"><h4>SMS-напоминания</h4><p>Напоминать клиентам за 2 часа до визита</p></div><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+<div class="setting-row"><div class="setting-info"><h4>Автоподтверждение</h4><p>Автоматически подтверждать онлайн-записи</p></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+</div>
+<div class="settings-card">
+<h3>🗑️ Данные</h3>
+<p style="font-size:.85rem;color:var(--text2);margin-bottom:12px">Сбросить все данные к демо-значениям. Это удалит все текущие записи, клиентов и изменения.</p>
+<button class="top-btn" style="border-color:var(--red);color:var(--red)" onclick="if(confirm('Сбросить все данные?')){localStorage.removeItem('no_bk');localStorage.removeItem('no_cl');localStorage.removeItem('no_svc');localStorage.removeItem('no_ms');localStorage.removeItem('no_pass');location.reload()}">Сбросить данные</button>
 </div>
 </div>
 
 </main>
+</div>
 
-<!-- Modal -->
-<div class="admin-modal" id="adminModal">
-<div class="admin-modal-content" id="modalContent"></div>
+<!-- MODAL -->
+<div class="adm-modal-bg" id="admModal" onclick="if(event.target===this)closeModal()">
+<div class="adm-modal" id="admModalBody"></div>
 </div>
 
 <script>
-// Data Store (localStorage)
-const STORE_KEY='nailson_admin_';
-function getData(key){try{return JSON.parse(localStorage.getItem(STORE_KEY+key))||[]}catch{return[]}}
-function setData(key,val){localStorage.setItem(STORE_KEY+key,JSON.stringify(val))}
-function genId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
-
-// Init demo data
-if(!localStorage.getItem(STORE_KEY+'init')){
-const masters=[
-{id:genId(),name:'Алина К.',category:'ТОП',spec:'Маникюр, педикюр',branch:'Карла Маркса, 18',today:4},
-{id:genId(),name:'Марина С.',category:'Стандарт',spec:'Маникюр, гель-лак',branch:'Карла Маркса, 18',today:3},
-{id:genId(),name:'Диана Р.',category:'ТОП',spec:'Маникюр, подология',branch:'Чернышевского, 28',today:5},
-{id:genId(),name:'Эльвира М.',category:'Стандарт',spec:'Педикюр, массаж',branch:'Чернышевского, 28',today:3},
-{id:genId(),name:'Камила А.',category:'ТОП',spec:'Маникюр, наращивание',branch:'Карла Маркса, 18',today:4},
-];
-const clients=[
-{id:genId(),name:'Айгуль Хасанова',phone:'+7 917 234-56-78',ig:'@aigul_kh',visits:12,lastVisit:'14.02.2026',total:41400},
-{id:genId(),name:'Регина Фахрутдинова',phone:'+7 937 845-12-34',ig:'@regina_f',visits:8,lastVisit:'12.02.2026',total:29600},
-{id:genId(),name:'Лилия Сафина',phone:'+7 927 567-89-01',ig:'@liliya_s',visits:5,lastVisit:'10.02.2026',total:16500},
-{id:genId(),name:'Динара Нурутдинова',phone:'+7 906 321-45-67',ig:'@dinara_n',visits:15,lastVisit:'15.02.2026',total:52250},
-{id:genId(),name:'Алсу Гарифуллина',phone:'+7 960 111-22-33',ig:'@alsu_g',visits:3,lastVisit:'08.02.2026',total:10700},
-{id:genId(),name:'Карина Ибрагимова',phone:'+7 987 444-55-66',ig:'@karina_ib',visits:20,lastVisit:'16.02.2026',total:70000},
-];
-const today=new Date().toISOString().split('T')[0];
-const bookings=[
-{id:genId(),client:'Айгуль Хасанова',phone:'+7 917 234-56-78',service:'Маникюр + гель-лак',date:today,time:'10:00',master:'Алина К.',branch:'Карла Маркса, 18',status:'confirmed'},
-{id:genId(),client:'Регина Фахрутдинова',phone:'+7 937 845-12-34',service:'Комплекс в 4 руки',date:today,time:'11:00',master:'Марина С.',branch:'Карла Маркса, 18',status:'confirmed'},
-{id:genId(),client:'Лилия Сафина',phone:'+7 927 567-89-01',service:'Педикюр + покрытие',date:today,time:'12:00',master:'Диана Р.',branch:'Чернышевского, 28',status:'pending'},
-{id:genId(),client:'Динара Нурутдинова',phone:'+7 906 321-45-67',service:'Маникюр + френч (ТОП)',date:today,time:'13:00',master:'Камила А.',branch:'Карла Маркса, 18',status:'confirmed'},
-{id:genId(),client:'Алсу Гарифуллина',phone:'+7 960 111-22-33',service:'Японский SPA маникюр',date:today,time:'14:00',master:'Эльвира М.',branch:'Чернышевского, 28',status:'pending'},
-{id:genId(),client:'Карина Ибрагимова',phone:'+7 987 444-55-66',service:'Маникюр + гель-лак (ТОП)',date:today,time:'15:00',master:'Алина К.',branch:'Карла Маркса, 18',status:'done'},
-{id:genId(),client:'Мария Козлова',phone:'+7 905 777-88-99',service:'Мужской маникюр',date:today,time:'16:00',master:'Марина С.',branch:'Карла Маркса, 18',status:'confirmed'},
-{id:genId(),client:'Гульнара Закирова',phone:'+7 917 333-22-11',service:'Подология',date:today,time:'17:00',master:'Диана Р.',branch:'Чернышевского, 28',status:'pending'},
-{id:genId(),client:'Эльмира Садыкова',phone:'+7 927 999-88-77',service:'Пилочный маникюр + гель-лак',date:today,time:'18:00',master:'Камила А.',branch:'Карла Маркса, 18',status:'confirmed'},
-{id:genId(),client:'Наиля Хузина',phone:'+7 937 555-44-33',service:'Детский маникюр + лак',date:today,time:'19:00',master:'Эльвира М.',branch:'Чернышевского, 28',status:'pending'},
-{id:genId(),client:'Рузиля Валиева',phone:'+7 906 222-11-00',service:'Маникюр без покрытия',date:today,time:'20:00',master:'Алина К.',branch:'Карла Маркса, 18',status:'confirmed'},
-{id:genId(),client:'Ильмира Шакирова',phone:'+7 960 666-55-44',service:'Педикюр + покрытие (ТОП)',date:today,time:'21:00',master:'Диана Р.',branch:'Чернышевского, 28',status:'confirmed'},
-];
-const services=[
-{id:genId(),name:'Маникюр + гель-лак',cat:'Маникюр',price:3100},
-{id:genId(),name:'Пилочный маникюр + гель-лак',cat:'Маникюр',price:3300},
-{id:genId(),name:'Маникюр + френч',cat:'Маникюр',price:3600},
-{id:genId(),name:'Маникюр + обычный лак',cat:'Маникюр',price:3100},
-{id:genId(),name:'Японский SPA маникюр',cat:'Маникюр',price:2900},
-{id:genId(),name:'Маникюр без покрытия',cat:'Маникюр',price:2400},
-{id:genId(),name:'Мужской маникюр',cat:'Маникюр',price:2500},
-{id:genId(),name:'Детский маникюр + лак',cat:'Маникюр',price:1800},
-{id:genId(),name:'Маникюр + гель-лак (ТОП)',cat:'ТОП мастер',price:3700},
-{id:genId(),name:'Маникюр + френч (ТОП)',cat:'ТОП мастер',price:4200},
-{id:genId(),name:'Педикюр + покрытие',cat:'Педикюр',price:3700},
-{id:genId(),name:'Педикюр без покрытия',cat:'Педикюр',price:3100},
-{id:genId(),name:'Педикюр + покрытие (ТОП)',cat:'ТОП мастер',price:4300},
-{id:genId(),name:'Комплекс в 4 руки',cat:'Комплекс',price:7500},
-{id:genId(),name:'Подология',cat:'Подология',price:500},
-];
-setData('masters',masters);setData('clients',clients);setData('bookings',bookings);setData('services',services);
-localStorage.setItem(STORE_KEY+'init','1');
+// ===== AUTH =====
+const DFLT_PASS='nailson2024';
+function getPass(){return localStorage.getItem('no_pass')||DFLT_PASS}
+function isAuth(){return sessionStorage.getItem('no_auth')==='1'}
+function doLogin(){
+const u=document.getElementById('loginUser').value.trim();
+const p=document.getElementById('loginPass').value;
+if(u==='admin'&&p===getPass()){
+sessionStorage.setItem('no_auth','1');
+document.getElementById('loginWrap').classList.add('hidden');
+document.getElementById('app').classList.add('active');
+refreshAll();
+}else{document.getElementById('loginErr').textContent='Неверный логин или пароль'}
+}
+function doLogout(){sessionStorage.removeItem('no_auth');location.reload()}
+document.getElementById('loginPass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+document.getElementById('loginUser').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('loginPass').focus()});
+if(isAuth()){document.getElementById('loginWrap').classList.add('hidden');document.getElementById('app').classList.add('active')}
+function changePass(){
+const o=document.getElementById('setOldPass').value;
+const n=document.getElementById('setNewPass').value;
+const n2=document.getElementById('setNewPass2').value;
+const msg=document.getElementById('passMsg');
+if(o!==getPass()){msg.style.color='var(--red)';msg.textContent='Неверный текущий пароль';return}
+if(n.length<4){msg.style.color='var(--red)';msg.textContent='Минимум 4 символа';return}
+if(n!==n2){msg.style.color='var(--red)';msg.textContent='Пароли не совпадают';return}
+localStorage.setItem('no_pass',n);
+msg.style.color='var(--green)';msg.textContent='Пароль успешно изменён!';
+document.getElementById('setOldPass').value='';document.getElementById('setNewPass').value='';document.getElementById('setNewPass2').value='';
 }
 
-// Page switching
-function switchPage(el,page){
-document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
-el.classList.add('active');
-document.querySelectorAll('.page-section').forEach(s=>s.classList.remove('active'));
-document.getElementById('page-'+page).classList.add('active');
+// ===== NAVIGATION =====
+function goPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById('pg-'+id).classList.add('active');
+document.querySelectorAll('.sb-link').forEach(l=>l.classList.remove('active'));
+if(btn)btn.classList.add('active');
 document.querySelector('.sidebar').classList.remove('open');
-renderAll();
 }
 
-// Render functions
-const statusMap={confirmed:['Подтверждена','badge-confirmed'],pending:['Ожидает','badge-pending'],cancelled:['Отменена','badge-cancelled'],done:['Завершена','badge-done']};
-let bookingFilter='all';
+// ===== DATA =====
+function LS(k,v){if(v!==undefined){localStorage.setItem(k,JSON.stringify(v));return v}try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
+const today=new Date().toISOString().split('T')[0];
+const DEMO_BK=[
+{id:1,date:today,time:'10:00',name:'Динара Н.',phone:'+7 987 123-45-67',svc:'Маникюр + гель-лак',master:'Алина',branch:'К.Маркса 18',status:'confirmed'},
+{id:2,date:today,time:'11:30',name:'Айгуль Х.',phone:'+7 917 234-56-78',svc:'Комплекс в 4 руки',master:'Камила',branch:'К.Маркса 18',status:'confirmed'},
+{id:3,date:today,time:'13:00',name:'Регина Ф.',phone:'+7 919 345-67-89',svc:'Японский SPA маникюр',master:'Марина',branch:'Чернышевского 28',status:'pending'},
+{id:4,date:today,time:'14:30',name:'Лилия С.',phone:'+7 927 456-78-90',svc:'Подология',master:'Диана',branch:'К.Маркса 18',status:'confirmed'},
+{id:5,date:today,time:'16:00',name:'Алсу Г.',phone:'+7 905 567-89-01',svc:'Педикюр + покрытие',master:'Эльвира',branch:'Чернышевского 28',status:'pending'},
+{id:6,date:today,time:'17:30',name:'Карина И.',phone:'+7 937 678-90-12',svc:'Детский маникюр + лак',master:'Марина',branch:'К.Маркса 18',status:'confirmed'},
+{id:7,date:today,time:'18:00',name:'Рустем К.',phone:'+7 960 111-22-33',svc:'Мужской маникюр',master:'Алина',branch:'Чернышевского 28',status:'confirmed'},
+{id:8,date:today,time:'19:00',name:'Эльмира Р.',phone:'+7 952 222-33-44',svc:'Маникюр + френч',master:'Камила',branch:'К.Маркса 18',status:'done'},
+{id:9,date:today,time:'10:30',name:'Гульнара Ш.',phone:'+7 987 333-44-55',svc:'Пилочный + гель-лак',master:'Диана',branch:'Чернышевского 28',status:'done'},
+{id:10,date:today,time:'12:00',name:'Аделя М.',phone:'+7 917 444-55-66',svc:'Маникюр + обычный лак',master:'Эльвира',branch:'К.Маркса 18',status:'done'},
+];
+const DEMO_CL=[
+{id:1,name:'Динара Н.',phone:'+7 987 123-45-67',ig:'@dinara_n',visits:18,last:'2026-02-14',spent:55800},
+{id:2,name:'Айгуль Х.',phone:'+7 917 234-56-78',ig:'@aigul.kh',visits:12,last:'2026-02-13',spent:97200},
+{id:3,name:'Регина Ф.',phone:'+7 919 345-67-89',ig:'@regina.f',visits:8,last:'2026-02-10',spent:23200},
+{id:4,name:'Лилия С.',phone:'+7 927 456-78-90',ig:'',visits:3,last:'2026-02-08',spent:6700},
+{id:5,name:'Алсу Г.',phone:'+7 905 567-89-01',ig:'@alsu.g',visits:15,last:'2026-02-12',spent:46500},
+{id:6,name:'Карина И.',phone:'+7 937 678-90-12',ig:'@karina.i',visits:5,last:'2026-02-05',spent:9000},
+{id:7,name:'Рустем К.',phone:'+7 960 111-22-33',ig:'',visits:2,last:'2026-02-01',spent:5000},
+{id:8,name:'Эльмира Р.',phone:'+7 952 222-33-44',ig:'@elmira.r',visits:22,last:'2026-02-15',spent:79200},
+];
+const DEMO_SVC=[
+{id:1,name:'Маникюр + гель-лак',cat:'mani',price:3100,note:'снятие вкл.'},
+{id:2,name:'Пилочный + гель-лак',cat:'mani',price:3300,note:''},
+{id:3,name:'Маникюр + френч',cat:'mani',price:3600,note:''},
+{id:4,name:'Японский SPA маникюр',cat:'mani',price:2900,note:'кератин, биовоск'},
+{id:5,name:'Маникюр б/п',cat:'mani',price:2400,note:''},
+{id:6,name:'Мужской маникюр',cat:'mani',price:2500,note:''},
+{id:7,name:'Детский маникюр + лак',cat:'mani',price:1800,note:'до 10 лет'},
+{id:8,name:'Маникюр + г/л (ТОП)',cat:'top',price:3700,note:''},
+{id:9,name:'Пилочный + г/л (ТОП)',cat:'top',price:3900,note:''},
+{id:10,name:'Маникюр + френч (ТОП)',cat:'top',price:4200,note:''},
+{id:11,name:'Педикюр + покрытие',cat:'pedi',price:3700,note:'снятие вкл.'},
+{id:12,name:'Педикюр б/п',cat:'pedi',price:3100,note:''},
+{id:13,name:'Стандарт+Стандарт 4р',cat:'compl',price:7500,note:'+500₽ за комплекс'},
+{id:14,name:'ТОП+ТОП 4р',cat:'compl',price:8700,note:'+500₽ за комплекс'},
+{id:15,name:'Восстановление ногтя',cat:'podo',price:200,note:'за ноготь'},
+];
+const DEMO_MS=[
+{id:1,name:'Алина',cat:'ТОП',spec:'Маникюр, педикюр',branch:'К.Маркса 18',today:3},
+{id:2,name:'Марина',cat:'Стандарт',spec:'Маникюр, гель-лак',branch:'Чернышевского 28',today:2},
+{id:3,name:'Диана',cat:'ТОП',spec:'Подолог, маникюр',branch:'К.Маркса 18',today:2},
+{id:4,name:'Эльвира',cat:'Стандарт',spec:'Педикюр, массаж',branch:'Чернышевского 28',today:2},
+{id:5,name:'Камила',cat:'ТОП',spec:'Наращивание, дизайн',branch:'К.Маркса 18',today:1},
+];
+function getData(k,dflt){let d=LS(k);if(!d){d=[...dflt];LS(k,d)}return d}
+let bookings,clients,services,masters;
+function loadAll(){bookings=getData('no_bk',DEMO_BK);clients=getData('no_cl',DEMO_CL);services=getData('no_svc',DEMO_SVC);masters=getData('no_ms',DEMO_MS)}
+function saveAll(){LS('no_bk',bookings);LS('no_cl',clients);LS('no_svc',services);LS('no_ms',masters)}
+loadAll();
 
-function renderDashBookings(){
-const b=getData('bookings').slice(0,6);
-document.getElementById('dashBookings').innerHTML=b.map(r=>`<tr>
-<td class="client-name">${r.client}</td>
-<td>${r.service}</td>
-<td>${r.time}</td>
-<td>${r.master}</td>
-<td><span class="badge ${statusMap[r.status][1]}">${statusMap[r.status][0]}</span></td>
-<td><div class="action-btns">
-<button class="action-btn" onclick="editBooking('${r.id}')" title="Редактировать">✏️</button>
-</div></td>
-</tr>`).join('');
+// ===== RENDER =====
+const ST_MAP={confirmed:['Подтверждена','badge-green'],pending:['Ожидает','badge-orange'],done:['Выполнена','badge-blue'],cancelled:['Отменена','badge-red']};
+const CAT_MAP={mani:'Маникюр',top:'ТОП мастер',pedi:'Педикюр',compl:'Комплексы',podo:'Подология'};
+let bkFilter='all',svcFilter='all';
+
+function refreshAll(){
+// Stats
+const todayBk=bookings.filter(b=>b.date===today&&b.status!=='cancelled');
+document.getElementById('stToday').textContent=todayBk.filter(b=>b.status==='confirmed').length;
+const weekRevenue=todayBk.reduce((s,b)=>{const sv=services.find(x=>x.name===b.svc);return s+(sv?sv.price:3100)},0);
+document.getElementById('stRevenue').textContent=weekRevenue.toLocaleString('ru-RU')+' ₽';
+document.getElementById('stNew').textContent=clients.filter(c=>c.visits<=2).length;
+const totalSpent=clients.reduce((s,c)=>s+c.spent,0);
+document.getElementById('stAvg').textContent=clients.length?Math.round(totalSpent/clients.reduce((s,c)=>s+c.visits,0)).toLocaleString('ru-RU')+' ₽':'0 ₽';
+// Dash table
+const upcoming=bookings.filter(b=>b.date===today&&b.status!=='cancelled').sort((a,b)=>a.time.localeCompare(b.time)).slice(0,6);
+document.getElementById('dashTbl').innerHTML=upcoming.map(b=>{const[l,c]=ST_MAP[b.status]||['?',''];return`<tr><td><b>${b.time}</b></td><td>${b.name}</td><td>${b.svc}</td><td>${b.master}</td><td>${b.branch}</td><td><span class="badge ${c}">${l}</span></td></tr>`}).join('')||'<tr><td colspan="6" class="empty"><div class="empty-icon">📅</div><p>Нет записей на сегодня</p></td></tr>';
+renderBookings();renderClients();renderServices();renderMasters();
 }
 
-function renderAllBookings(filter=''){
-let b=getData('bookings');
-if(bookingFilter!=='all')b=b.filter(r=>r.status===bookingFilter);
-if(filter)b=b.filter(r=>r.client.toLowerCase().includes(filter)||r.phone.includes(filter));
-document.getElementById('allBookings').innerHTML=b.map(r=>`<tr>
-<td class="client-name">${r.client}</td>
-<td class="client-phone">${r.phone}</td>
-<td>${r.service}</td>
-<td>${r.date} ${r.time}</td>
-<td>${r.master}</td>
-<td>${r.branch}</td>
-<td><span class="badge ${statusMap[r.status][1]}">${statusMap[r.status][0]}</span></td>
-<td><div class="action-btns">
-<button class="action-btn" onclick="editBooking('${r.id}')" title="Редактировать">✏️</button>
-<button class="action-btn" onclick="toggleStatus('${r.id}')" title="Сменить статус">🔄</button>
-<button class="action-btn danger" onclick="deleteBooking('${r.id}')" title="Удалить">🗑️</button>
-</div></td>
-</tr>`).join('');
+function renderBookings(){
+const q=(document.getElementById('bkSearch').value||'').toLowerCase();
+let f=bookings;
+if(bkFilter!=='all')f=f.filter(b=>b.status===bkFilter);
+if(q)f=f.filter(b=>(b.name+b.phone).toLowerCase().includes(q));
+document.getElementById('bkCount').textContent=`Записи (${f.length})`;
+// Filters
+const fEl=document.getElementById('bkFilters');
+if(!fEl.children.length){['all','confirmed','pending','done','cancelled'].forEach(s=>{const b=document.createElement('button');b.className='pill'+(s==='all'?' active':'');b.textContent=s==='all'?'Все':(ST_MAP[s]||[''])[0];b.onclick=()=>{bkFilter=s;fEl.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));b.classList.add('active');renderBookings()};fEl.appendChild(b)})}
+document.getElementById('bkTbl').innerHTML=f.sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).map(b=>{const[l,c]=ST_MAP[b.status]||['?',''];return`<tr><td><b>${b.date}</b><br><span style="color:var(--text2)">${b.time}</span></td><td>${b.name}</td><td style="font-size:.8rem;color:var(--text2)">${b.phone}</td><td>${b.svc}</td><td>${b.master}</td><td style="font-size:.8rem">${b.branch}</td><td><span class="badge ${c}">${l}</span></td><td><div class="tbl-actions"><button class="tbl-btn" onclick="cycleBkStatus(${b.id})">▸</button><button class="tbl-btn" onclick="editBooking(${b.id})">✎</button><button class="tbl-btn del" onclick="delBooking(${b.id})">✕</button></div></td></tr>`}).join('')||'<tr><td colspan="8" class="empty"><p>Нет записей</p></td></tr>';
 }
+function cycleBkStatus(id){const b=bookings.find(x=>x.id===id);if(!b)return;const flow={pending:'confirmed',confirmed:'done',done:'pending',cancelled:'pending'};b.status=flow[b.status]||'pending';saveAll();refreshAll()}
+function delBooking(id){if(!confirm('Удалить запись?'))return;bookings=bookings.filter(b=>b.id!==id);saveAll();refreshAll()}
+function editBooking(id){openModal('booking',bookings.find(b=>b.id===id))}
 
-function renderClients(filter=''){
-let c=getData('clients');
-if(filter)c=c.filter(r=>r.name.toLowerCase().includes(filter)||r.phone.includes(filter));
-document.getElementById('allClients').innerHTML=c.map(r=>`<tr>
-<td class="client-name">${r.name}</td>
-<td class="client-phone">${r.phone}</td>
-<td style="color:var(--blush)">${r.ig||'—'}</td>
-<td>${r.visits}</td>
-<td>${r.lastVisit}</td>
-<td style="font-weight:600;color:var(--gold)">${r.total.toLocaleString('ru-RU')} ₽</td>
-<td><div class="action-btns">
-<button class="action-btn" onclick="editClient('${r.id}')">✏️</button>
-<button class="action-btn danger" onclick="deleteClient('${r.id}')">🗑️</button>
-</div></td>
-</tr>`).join('');
+function renderClients(){
+const q=(document.getElementById('clSearch').value||'').toLowerCase();
+let f=clients;if(q)f=f.filter(c=>(c.name+c.phone+c.ig).toLowerCase().includes(q));
+document.getElementById('clCount').textContent=`Клиенты (${f.length})`;
+document.getElementById('clTbl').innerHTML=f.sort((a,b)=>b.visits-a.visits).map(c=>`<tr><td><b>${c.name}</b></td><td style="font-size:.8rem;color:var(--text2)">${c.phone}</td><td style="font-size:.8rem;color:var(--blush)">${c.ig||'—'}</td><td>${c.visits}</td><td style="font-size:.8rem;color:var(--text2)">${c.last}</td><td style="font-weight:600">${c.spent.toLocaleString('ru-RU')} ₽</td><td><div class="tbl-actions"><button class="tbl-btn" onclick="editClient(${c.id})">✎</button><button class="tbl-btn del" onclick="delClient(${c.id})">✕</button></div></td></tr>`).join('')||'<tr><td colspan="7" class="empty"><p>Нет клиентов</p></td></tr>';
 }
+function delClient(id){if(!confirm('Удалить клиента?'))return;clients=clients.filter(c=>c.id!==id);saveAll();refreshAll()}
+function editClient(id){openModal('client',clients.find(c=>c.id===id))}
 
 function renderServices(){
-const s=getData('services');
-document.getElementById('servicesList').innerHTML=s.map(r=>`<div class="service-row">
-<div class="service-row-info"><h4>${r.name}</h4><p>${r.cat}</p></div>
-<div style="display:flex;align-items:center;gap:12px">
-<span class="service-row-price">${r.price.toLocaleString('ru-RU')} ₽</span>
-<div class="action-btns">
-<button class="action-btn" onclick="editService('${r.id}')">✏️</button>
-<button class="action-btn danger" onclick="deleteService('${r.id}')">🗑️</button>
-</div>
-</div>
-</div>`).join('');
+let f=services;if(svcFilter!=='all')f=f.filter(s=>s.cat===svcFilter);
+document.getElementById('svcCount').textContent=`Услуги (${f.length})`;
+const fEl=document.getElementById('svcFilters');
+if(!fEl.children.length){[{id:'all',n:'Все'},{id:'mani',n:'Маникюр'},{id:'top',n:'ТОП'},{id:'pedi',n:'Педикюр'},{id:'compl',n:'Комплексы'},{id:'podo',n:'Подология'}].forEach(c=>{const b=document.createElement('button');b.className='pill'+(c.id==='all'?' active':'');b.textContent=c.n;b.onclick=()=>{svcFilter=c.id;fEl.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));b.classList.add('active');renderServices()};fEl.appendChild(b)})}
+document.getElementById('svcTbl').innerHTML=f.map(s=>`<tr><td><b>${s.name}</b></td><td><span class="badge badge-blush">${CAT_MAP[s.cat]||s.cat}</span></td><td style="font-weight:600">${s.price.toLocaleString('ru-RU')} ₽</td><td style="font-size:.8rem;color:var(--text2)">${s.note||'—'}</td><td><div class="tbl-actions"><button class="tbl-btn" onclick="editService(${s.id})">✎</button><button class="tbl-btn del" onclick="delService(${s.id})">✕</button></div></td></tr>`).join('');
 }
+function delService(id){if(!confirm('Удалить?'))return;services=services.filter(s=>s.id!==id);saveAll();refreshAll()}
+function editService(id){openModal('service',services.find(s=>s.id===id))}
 
 function renderMasters(){
-const m=getData('masters');
-document.getElementById('allMasters').innerHTML=m.map(r=>`<tr>
-<td class="client-name">${r.name}</td>
-<td><span class="badge ${r.category==='ТОП'?'badge-confirmed':'badge-done'}">${r.category}</span></td>
-<td>${r.spec}</td>
-<td>${r.branch}</td>
-<td>${r.today}</td>
-<td><div class="action-btns">
-<button class="action-btn" onclick="editMaster('${r.id}')">✏️</button>
-<button class="action-btn danger" onclick="deleteMaster('${r.id}')">🗑️</button>
-</div></td>
-</tr>`).join('');
+document.getElementById('msTbl').innerHTML=masters.map(m=>`<tr><td><b>${m.name}</b></td><td><span class="badge ${m.cat==='ТОП'?'badge-green':'badge-blue'}">${m.cat}</span></td><td>${m.spec}</td><td style="font-size:.85rem">${m.branch}</td><td>${m.today}</td><td><div class="tbl-actions"><button class="tbl-btn" onclick="editMaster(${m.id})">✎</button><button class="tbl-btn del" onclick="delMaster(${m.id})">✕</button></div></td></tr>`).join('');
 }
+function delMaster(id){if(!confirm('Удалить?'))return;masters=masters.filter(m=>m.id!==id);saveAll();refreshAll()}
+function editMaster(id){openModal('master',masters.find(m=>m.id===id))}
 
-function renderAll(){renderDashBookings();renderAllBookings();renderClients();renderServices();renderMasters()}
-
-// Filters
-function filterBookings(v){renderAllBookings(v.toLowerCase())}
-function filterClients(v){renderClients(v.toLowerCase())}
-function filterByStatus(el,s){
-document.querySelectorAll('#page-bookings .panel-tab').forEach(t=>t.classList.remove('active'));
-el.classList.add('active');bookingFilter=s;renderAllBookings();
-}
-
-// CRUD
-function toggleStatus(id){
-const b=getData('bookings');const i=b.findIndex(r=>r.id===id);if(i<0)return;
-const order=['pending','confirmed','done','cancelled'];
-const cur=order.indexOf(b[i].status);
-b[i].status=order[(cur+1)%order.length];
-setData('bookings',b);renderAll();
-}
-function deleteBooking(id){if(!confirm('Удалить запись?'))return;setData('bookings',getData('bookings').filter(r=>r.id!==id));renderAll()}
-function deleteClient(id){if(!confirm('Удалить клиента?'))return;setData('clients',getData('clients').filter(r=>r.id!==id));renderAll()}
-function deleteService(id){if(!confirm('Удалить услугу?'))return;setData('services',getData('services').filter(r=>r.id!==id));renderAll()}
-function deleteMaster(id){if(!confirm('Удалить мастера?'))return;setData('masters',getData('masters').filter(r=>r.id!==id));renderAll()}
-
-// Modal
+// ===== MODALS =====
 function openModal(type,data){
-const m=document.getElementById('adminModal');
-const c=document.getElementById('modalContent');
+const m=document.getElementById('admModal');
+const body=document.getElementById('admModalBody');
 let html='';
+const isEdit=!!data;
 if(type==='booking'){
-const masters=getData('masters');const services=getData('services');
-html=`<h3>${data?'Редактировать':'Новая'} запись</h3>
-<div class="form-group"><label>Клиент</label><input id="m_client" value="${data?.client||''}"></div>
-<div class="form-group"><label>Телефон</label><input id="m_phone" value="${data?.phone||''}"></div>
-<div class="form-group"><label>Услуга</label><select id="m_service">
-${services.map(s=>`<option ${data?.service===s.name?'selected':''}>${s.name}</option>`).join('')}
-</select></div>
-<div class="form-row">
-<div class="form-group"><label>Дата</label><input type="date" id="m_date" value="${data?.date||new Date().toISOString().split('T')[0]}"></div>
-<div class="form-group"><label>Время</label><input type="time" id="m_time" value="${data?.time||'10:00'}"></div>
-</div>
-<div class="form-row">
-<div class="form-group"><label>Мастер</label><select id="m_master">
-${masters.map(m=>`<option ${data?.master===m.name?'selected':''}>${m.name}</option>`).join('')}
-</select></div>
-<div class="form-group"><label>Филиал</label><select id="m_branch">
-<option ${data?.branch==='Карла Маркса, 18'?'selected':''}>Карла Маркса, 18</option>
-<option ${data?.branch==='Чернышевского, 28'?'selected':''}>Чернышевского, 28</option>
-</select></div>
-</div>
-<div class="form-group"><label>Статус</label><select id="m_status">
-<option value="pending" ${data?.status==='pending'?'selected':''}>Ожидает</option>
-<option value="confirmed" ${data?.status==='confirmed'?'selected':''}>Подтверждена</option>
-<option value="done" ${data?.status==='done'?'selected':''}>Завершена</option>
-<option value="cancelled" ${data?.status==='cancelled'?'selected':''}>Отменена</option>
-</select></div>
-<div class="modal-actions">
-<button class="btn btn-ghost" onclick="closeModal()">Отмена</button>
-<button class="btn btn-pink" onclick="saveBooking('${data?.id||''}')">Сохранить</button>
-</div>`;
+html=`<h3>${isEdit?'Редактировать запись':'Новая запись'}</h3>
+<div class="mfg"><label>Имя клиента</label><input id="mBkName" value="${data?.name||''}"></div>
+<div class="mfg"><label>Телефон</label><input id="mBkPhone" value="${data?.phone||''}"></div>
+<div class="mfg-row"><div class="mfg"><label>Дата</label><input type="date" id="mBkDate" value="${data?.date||today}"></div>
+<div class="mfg"><label>Время</label><select id="mBkTime">${['10:00','10:30','11:00','11:30','12:00','12:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30','18:00','18:30','19:00','19:30','20:00','20:30','21:00'].map(t=>`<option${t===(data?.time||'')?'selected':''}>${t}</option>`).join('')}</select></div></div>
+<div class="mfg"><label>Услуга</label><select id="mBkSvc">${services.map(s=>`<option${s.name===(data?.svc||'')?'selected':''}>${s.name}</option>`).join('')}</select></div>
+<div class="mfg-row"><div class="mfg"><label>Мастер</label><select id="mBkMaster">${masters.map(m=>`<option${m.name===(data?.master||'')?'selected':''}>${m.name}</option>`).join('')}</select></div>
+<div class="mfg"><label>Филиал</label><select id="mBkBranch"><option${(data?.branch||'')==='К.Маркса 18'?' selected':''}>К.Маркса 18</option><option${(data?.branch||'')==='Чернышевского 28'?' selected':''}>Чернышевского 28</option></select></div></div>
+<div class="modal-btns"><button class="top-btn" onclick="closeModal()">Отмена</button><button class="top-btn primary" onclick="saveBooking(${data?.id||0})">Сохранить</button></div>`;
 }else if(type==='client'){
-html=`<h3>${data?'Редактировать':'Новый'} клиент</h3>
-<div class="form-group"><label>Имя</label><input id="m_cname" value="${data?.name||''}"></div>
-<div class="form-group"><label>Телефон</label><input id="m_cphone" value="${data?.phone||''}"></div>
-<div class="form-group"><label>Instagram</label><input id="m_cig" value="${data?.ig||''}"></div>
-<div class="modal-actions">
-<button class="btn btn-ghost" onclick="closeModal()">Отмена</button>
-<button class="btn btn-pink" onclick="saveClient('${data?.id||''}')">Сохранить</button>
-</div>`;
+html=`<h3>${isEdit?'Редактировать клиента':'Новый клиент'}</h3>
+<div class="mfg"><label>Имя</label><input id="mClName" value="${data?.name||''}"></div>
+<div class="mfg"><label>Телефон</label><input id="mClPhone" value="${data?.phone||''}"></div>
+<div class="mfg"><label>Instagram</label><input id="mClIg" value="${data?.ig||''}" placeholder="@username"></div>
+<div class="mfg-row"><div class="mfg"><label>Визитов</label><input type="number" id="mClVisits" value="${data?.visits||0}"></div>
+<div class="mfg"><label>Потрачено ₽</label><input type="number" id="mClSpent" value="${data?.spent||0}"></div></div>
+<div class="modal-btns"><button class="top-btn" onclick="closeModal()">Отмена</button><button class="top-btn primary" onclick="saveClient(${data?.id||0})">Сохранить</button></div>`;
 }else if(type==='service'){
-html=`<h3>${data?'Редактировать':'Новая'} услуга</h3>
-<div class="form-group"><label>Название</label><input id="m_sname" value="${data?.name||''}"></div>
-<div class="form-group"><label>Категория</label><select id="m_scat">
-<option ${data?.cat==='Маникюр'?'selected':''}>Маникюр</option>
-<option ${data?.cat==='ТОП мастер'?'selected':''}>ТОП мастер</option>
-<option ${data?.cat==='Педикюр'?'selected':''}>Педикюр</option>
-<option ${data?.cat==='Комплекс'?'selected':''}>Комплекс</option>
-<option ${data?.cat==='Подология'?'selected':''}>Подология</option>
-</select></div>
-<div class="form-group"><label>Цена ₽</label><input type="number" id="m_sprice" value="${data?.price||''}"></div>
-<div class="modal-actions">
-<button class="btn btn-ghost" onclick="closeModal()">Отмена</button>
-<button class="btn btn-pink" onclick="saveService('${data?.id||''}')">Сохранить</button>
-</div>`;
+html=`<h3>${isEdit?'Редактировать услугу':'Новая услуга'}</h3>
+<div class="mfg"><label>Название</label><input id="mSvName" value="${data?.name||''}"></div>
+<div class="mfg-row"><div class="mfg"><label>Категория</label><select id="mSvCat">${Object.entries(CAT_MAP).map(([k,v])=>`<option value="${k}"${k===(data?.cat||'')?'selected':''}>${v}</option>`).join('')}</select></div>
+<div class="mfg"><label>Цена ₽</label><input type="number" id="mSvPrice" value="${data?.price||0}"></div></div>
+<div class="mfg"><label>Примечание</label><input id="mSvNote" value="${data?.note||''}"></div>
+<div class="modal-btns"><button class="top-btn" onclick="closeModal()">Отмена</button><button class="top-btn primary" onclick="saveService(${data?.id||0})">Сохранить</button></div>`;
 }else if(type==='master'){
-html=`<h3>${data?'Редактировать':'Новый'} мастер</h3>
-<div class="form-group"><label>Имя</label><input id="m_mname" value="${data?.name||''}"></div>
-<div class="form-group"><label>Категория</label><select id="m_mcat">
-<option ${data?.category==='Стандарт'?'selected':''}>Стандарт</option>
-<option ${data?.category==='ТОП'?'selected':''}>ТОП</option>
-</select></div>
-<div class="form-group"><label>Специализация</label><input id="m_mspec" value="${data?.spec||''}"></div>
-<div class="form-group"><label>Филиал</label><select id="m_mbranch">
-<option ${data?.branch==='Карла Маркса, 18'?'selected':''}>Карла Маркса, 18</option>
-<option ${data?.branch==='Чернышевского, 28'?'selected':''}>Чернышевского, 28</option>
-</select></div>
-<div class="modal-actions">
-<button class="btn btn-ghost" onclick="closeModal()">Отмена</button>
-<button class="btn btn-pink" onclick="saveMaster('${data?.id||''}')">Сохранить</button>
-</div>`;
+html=`<h3>${isEdit?'Редактировать мастера':'Новый мастер'}</h3>
+<div class="mfg"><label>Имя</label><input id="mMsName" value="${data?.name||''}"></div>
+<div class="mfg-row"><div class="mfg"><label>Категория</label><select id="mMsCat"><option${(data?.cat||'')==='Стандарт'?' selected':''}>Стандарт</option><option${(data?.cat||'')==='ТОП'?' selected':''}>ТОП</option></select></div>
+<div class="mfg"><label>Филиал</label><select id="mMsBranch"><option${(data?.branch||'')==='К.Маркса 18'?' selected':''}>К.Маркса 18</option><option${(data?.branch||'')==='Чернышевского 28'?' selected':''}>Чернышевского 28</option></select></div></div>
+<div class="mfg"><label>Специализация</label><input id="mMsSpec" value="${data?.spec||''}"></div>
+<div class="modal-btns"><button class="top-btn" onclick="closeModal()">Отмена</button><button class="top-btn primary" onclick="saveMaster(${data?.id||0})">Сохранить</button></div>`;
 }
-c.innerHTML=html;m.classList.add('open');
+body.innerHTML=html;m.classList.add('open');
 }
-function closeModal(){document.getElementById('adminModal').classList.remove('open')}
-document.getElementById('adminModal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal()});
+function closeModal(){document.getElementById('admModal').classList.remove('open')}
 
-// Save functions
+function nextId(arr){return arr.length?Math.max(...arr.map(x=>x.id))+1:1}
 function saveBooking(id){
-const b=getData('bookings');
-const obj={
-client:document.getElementById('m_client').value,
-phone:document.getElementById('m_phone').value,
-service:document.getElementById('m_service').value,
-date:document.getElementById('m_date').value,
-time:document.getElementById('m_time').value,
-master:document.getElementById('m_master').value,
-branch:document.getElementById('m_branch').value,
-status:document.getElementById('m_status').value
-};
-if(id){const i=b.findIndex(r=>r.id===id);if(i>=0)b[i]={...b[i],...obj}}
-else b.unshift({id:genId(),...obj});
-setData('bookings',b);closeModal();renderAll();
+const o={name:document.getElementById('mBkName').value,phone:document.getElementById('mBkPhone').value,date:document.getElementById('mBkDate').value,time:document.getElementById('mBkTime').value,svc:document.getElementById('mBkSvc').value,master:document.getElementById('mBkMaster').value,branch:document.getElementById('mBkBranch').value,status:'pending'};
+if(!o.name||!o.phone){alert('Заполните имя и телефон');return}
+if(id){const i=bookings.findIndex(b=>b.id===id);if(i>=0){o.id=id;o.status=bookings[i].status;bookings[i]=o}}
+else{o.id=nextId(bookings);bookings.push(o)}
+saveAll();closeModal();refreshAll();
 }
 function saveClient(id){
-const c=getData('clients');
-const obj={name:document.getElementById('m_cname').value,phone:document.getElementById('m_cphone').value,ig:document.getElementById('m_cig').value};
-if(id){const i=c.findIndex(r=>r.id===id);if(i>=0)c[i]={...c[i],...obj}}
-else c.unshift({id:genId(),...obj,visits:0,lastVisit:'—',total:0});
-setData('clients',c);closeModal();renderAll();
+const o={name:document.getElementById('mClName').value,phone:document.getElementById('mClPhone').value,ig:document.getElementById('mClIg').value,visits:+document.getElementById('mClVisits').value||0,last:today,spent:+document.getElementById('mClSpent').value||0};
+if(!o.name){alert('Заполните имя');return}
+if(id){const i=clients.findIndex(c=>c.id===id);if(i>=0){o.id=id;clients[i]=o}}
+else{o.id=nextId(clients);clients.push(o)}
+saveAll();closeModal();refreshAll();
 }
 function saveService(id){
-const s=getData('services');
-const obj={name:document.getElementById('m_sname').value,cat:document.getElementById('m_scat').value,price:parseInt(document.getElementById('m_sprice').value)||0};
-if(id){const i=s.findIndex(r=>r.id===id);if(i>=0)s[i]={...s[i],...obj}}
-else s.push({id:genId(),...obj});
-setData('services',s);closeModal();renderAll();
+const o={name:document.getElementById('mSvName').value,cat:document.getElementById('mSvCat').value,price:+document.getElementById('mSvPrice').value||0,note:document.getElementById('mSvNote').value};
+if(!o.name){alert('Заполните название');return}
+if(id){const i=services.findIndex(s=>s.id===id);if(i>=0){o.id=id;services[i]=o}}
+else{o.id=nextId(services);services.push(o)}
+saveAll();closeModal();refreshAll();
 }
 function saveMaster(id){
-const m=getData('masters');
-const obj={name:document.getElementById('m_mname').value,category:document.getElementById('m_mcat').value,spec:document.getElementById('m_mspec').value,branch:document.getElementById('m_mbranch').value,today:0};
-if(id){const i=m.findIndex(r=>r.id===id);if(i>=0)m[i]={...m[i],...obj}}
-else m.push({id:genId(),...obj});
-setData('masters',m);closeModal();renderAll();
+const o={name:document.getElementById('mMsName').value,cat:document.getElementById('mMsCat').value,spec:document.getElementById('mMsSpec').value,branch:document.getElementById('mMsBranch').value,today:0};
+if(!o.name){alert('Заполните имя');return}
+if(id){const i=masters.findIndex(m=>m.id===id);if(i>=0){o.id=id;o.today=masters[i].today;masters[i]=o}}
+else{o.id=nextId(masters);masters.push(o)}
+saveAll();closeModal();refreshAll();
 }
 
-// Edit helpers
-function editBooking(id){const b=getData('bookings').find(r=>r.id===id);if(b)openModal('booking',b)}
-function editClient(id){const c=getData('clients').find(r=>r.id===id);if(c)openModal('client',c)}
-function editService(id){const s=getData('services').find(r=>r.id===id);if(s)openModal('service',s)}
-function editMaster(id){const m=getData('masters').find(r=>r.id===id);if(m)openModal('master',m)}
-
 // Init
-renderAll();
+if(isAuth())refreshAll();
 </script>
 </body>
 </html>
