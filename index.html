@@ -4,667 +4,79 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nails On — Салон красоты в Казани</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="Nails On — премиальный салон красоты в центре Казани. Маникюр, педикюр, подология, массаж. Два филиала. Запись онлайн.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{
---bg:#0e0b0d;--bg2:#161214;--card:#1c181a;--border:#2a2527;
---blush:#c8919a;--blush-light:#dab0b7;--gold:#c9a96e;--cream:#f5ede6;
---text:#e8e0e3;--text2:#a09498;--white:#fff;
---radius:20px;--radius-sm:12px;--radius-pill:50px;
-}
-html{scroll-behavior:smooth}
-body{font-family:'Manrope',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
-a{color:inherit;text-decoration:none}
-.container{max-width:1200px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;color:var(--cream)}
-/* Preloader */
-.preloader{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
-.preloader.done{opacity:0;visibility:hidden;pointer-events:none}
-.preloader-logo{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.5rem);color:var(--blush);animation:pulse 1.5s ease infinite}
-@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
-/* Nav */
-nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:100;width:calc(100% - 32px);max-width:720px;
-background:rgba(14,11,13,.7);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-border:1px solid var(--border);border-radius:var(--radius-pill);padding:10px 28px;
-display:flex;align-items:center;justify-content:space-between;transition:all .3s}
-nav.scrolled{background:rgba(14,11,13,.92);box-shadow:0 8px 32px rgba(0,0,0,.4)}
-.nav-brand{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--blush);font-weight:700}
-.nav-links{display:flex;gap:24px;align-items:center}
-.nav-links a{font-size:.82rem;font-weight:500;color:var(--text2);transition:color .3s;letter-spacing:.02em}
-.nav-links a:hover{color:var(--blush)}
-.nav-cta{background:var(--blush);color:var(--bg);padding:8px 20px;border-radius:var(--radius-pill);font-size:.8rem;font-weight:600;transition:all .3s;border:none;cursor:pointer}
-.nav-cta:hover{background:var(--blush-light);transform:translateY(-1px)}
-.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
-.burger span{width:22px;height:2px;background:var(--cream);border-radius:2px;transition:all .3s}
-.mob-menu{display:none;position:fixed;inset:0;z-index:99;background:rgba(14,11,13,.96);backdrop-filter:blur(24px);
-flex-direction:column;align-items:center;justify-content:center;gap:28px;opacity:0;visibility:hidden;transition:all .4s}
-.mob-menu.on{opacity:1;visibility:visible}
-.mob-menu a{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--cream);transition:color .3s}
-.mob-menu a:hover{color:var(--blush)}
-/* Hero */
-.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:120px 0 80px}
-.hero-bg{position:absolute;inset:0;overflow:hidden}
-.hero-blob{position:absolute;border-radius:50%;filter:blur(100px);opacity:.3;animation:float 20s ease infinite}
-.hero-blob.b1{width:500px;height:500px;background:var(--blush);top:-10%;right:-5%;animation-delay:0s}
-.hero-blob.b2{width:400px;height:400px;background:var(--gold);bottom:-10%;left:-5%;animation-delay:-7s}
-.hero-blob.b3{width:300px;height:300px;background:#8a6b7a;top:40%;left:30%;animation-delay:-14s}
-@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-40px) scale(1.05)}66%{transform:translate(-20px,30px) scale(.95)}}
-.hero-content{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(200,145,154,.1);border:1px solid rgba(200,145,154,.2);
-border-radius:var(--radius-pill);padding:6px 16px;font-size:.75rem;color:var(--blush);margin-bottom:16px}
-.hero h1{font-size:clamp(2.8rem,6vw,4.5rem);line-height:1.1;margin-bottom:20px;letter-spacing:-.02em}
-.hero h1 em{font-style:italic;color:var(--blush)}
-.hero p{font-size:1.05rem;color:var(--text2);max-width:440px;margin-bottom:32px;line-height:1.7}
-.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn-primary{background:var(--blush);color:var(--bg);padding:14px 32px;border-radius:var(--radius-pill);font-size:.9rem;font-weight:600;
-border:none;cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:8px}
-.btn-primary:hover{background:var(--blush-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(200,145,154,.3)}
-.btn-outline{background:transparent;color:var(--cream);padding:14px 32px;border-radius:var(--radius-pill);font-size:.9rem;font-weight:500;
-border:1px solid var(--border);cursor:pointer;transition:all .3s}
-.btn-outline:hover{border-color:var(--blush);color:var(--blush)}
-.hero-visual{position:relative;display:flex;justify-content:center}
-.hero-card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:32px;width:100%;max-width:380px;
-position:relative;overflow:hidden}
-.hero-card::before{content:'';position:absolute;top:-50%;right:-50%;width:200%;height:200%;
-background:conic-gradient(from 0deg,transparent,rgba(200,145,154,.05),transparent);animation:spin 8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.hero-card-inner{position:relative;z-index:1}
-.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
-.stat{text-align:center;padding:16px;background:rgba(200,145,154,.06);border-radius:var(--radius-sm);border:1px solid rgba(200,145,154,.1)}
-.stat-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--blush)}
-.stat-label{font-size:.72rem;color:var(--text2);margin-top:4px;text-transform:uppercase;letter-spacing:.08em}
-.hero-tags{display:flex;flex-wrap:wrap;gap:8px}
-.hero-tag{background:rgba(201,169,110,.08);border:1px solid rgba(201,169,110,.15);border-radius:var(--radius-pill);
-padding:6px 14px;font-size:.72rem;color:var(--gold)}
-/* Features */
-.features{padding:80px 0}
-.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.feature-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;
-text-align:center;transition:all .4s;position:relative;overflow:hidden}
-.feature-card:hover{border-color:var(--blush);transform:translateY(-4px);box-shadow:0 12px 40px rgba(200,145,154,.1)}
-.feature-icon{font-size:2rem;margin-bottom:12px}
-.feature-card h3{font-size:1.15rem;margin-bottom:8px}
-.feature-card p{font-size:.82rem;color:var(--text2);line-height:1.5}
-/* About */
-.about{padding:100px 0}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.about-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(200,145,154,.1);border:1px solid rgba(200,145,154,.2);
-border-radius:var(--radius-pill);padding:6px 16px;font-size:.75rem;color:var(--blush);margin-bottom:16px}
-.about h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:20px;line-height:1.15}
-.about p{color:var(--text2);margin-bottom:16px;line-height:1.7}
-.about-visual{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.about-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;text-align:center;transition:all .3s}
-.about-box:hover{border-color:var(--blush)}
-.about-box-icon{font-size:1.8rem;margin-bottom:8px}
-.about-box h4{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--cream);margin-bottom:4px}
-.about-box p{font-size:.75rem;color:var(--text2)}
-/* Services */
-.services{padding:100px 0;background:var(--bg2)}
-.section-header{text-align:center;margin-bottom:48px}
-.section-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(200,145,154,.1);border:1px solid rgba(200,145,154,.2);
-border-radius:var(--radius-pill);padding:6px 16px;font-size:.75rem;color:var(--blush);margin-bottom:16px}
-.section-header h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:12px}
-.section-header p{color:var(--text2);max-width:520px;margin:0 auto;font-size:.95rem}
-.tabs{display:flex;justify-content:center;gap:8px;margin-bottom:36px;flex-wrap:wrap}
-.tab{background:rgba(200,145,154,.06);border:1px solid var(--border);border-radius:var(--radius-pill);padding:10px 22px;
-font-size:.82rem;color:var(--text2);cursor:pointer;transition:all .3s;font-family:'Manrope',sans-serif}
-.tab.active,.tab:hover{background:var(--blush);color:var(--bg);border-color:var(--blush)}
-.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
-.service-item{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--border);
-border-radius:var(--radius-sm);padding:18px 24px;transition:all .3s}
-.service-item:hover{border-color:var(--blush);transform:translateX(4px)}
-.service-name{font-size:.88rem;font-weight:500;color:var(--cream)}
-.service-desc{font-size:.72rem;color:var(--text2);margin-top:4px}
-.service-price{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--blush);white-space:nowrap}
-/* Promo */
-.promo{padding:80px 0}
-.promo-card{background:linear-gradient(135deg,rgba(200,145,154,.12),rgba(201,169,110,.08));
-border:1px solid rgba(200,145,154,.2);border-radius:24px;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:40px}
-.promo-card h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:12px}
-.promo-card p{color:var(--text2);max-width:500px;line-height:1.7}
-.promo-price{text-align:center;flex-shrink:0}
-.promo-price .old{font-size:1rem;color:var(--text2);text-decoration:line-through}
-.promo-price .new{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;color:var(--blush);display:block}
-.promo-price .label{font-size:.8rem;color:var(--text2)}
-/* Locations */
-.locations{padding:100px 0;background:var(--bg2)}
-.locations-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.location-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:32px;transition:all .3s}
-.location-card:hover{border-color:var(--blush)}
-.location-badge{display:inline-flex;background:rgba(200,145,154,.1);border:1px solid rgba(200,145,154,.2);
-border-radius:var(--radius-pill);padding:4px 12px;font-size:.7rem;color:var(--blush);margin-bottom:16px}
-.location-card h3{font-size:1.5rem;margin-bottom:12px}
-.location-info{display:flex;flex-direction:column;gap:8px}
-.location-row{display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--text2)}
-.location-row svg{width:18px;height:18px;flex-shrink:0;color:var(--blush)}
-.location-map{width:100%;height:180px;border-radius:var(--radius-sm);margin-top:16px;border:1px solid var(--border);overflow:hidden}
-.location-map iframe{width:100%;height:100%;border:0}
-.location-btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-.loc-btn{padding:10px 20px;border-radius:var(--radius-pill);font-size:.8rem;font-weight:500;border:1px solid var(--border);
-background:transparent;color:var(--text);cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:6px}
-.loc-btn:hover{border-color:var(--blush);color:var(--blush)}
-.loc-btn.wa{border-color:#25d366;color:#25d366}
-.loc-btn.tg{border-color:#2AABEE;color:#2AABEE}
-.loc-btn.ig{border-color:#E4405F;color:#E4405F}
-/* Footer */
-footer{padding:40px 0;border-top:1px solid var(--border)}
-.footer-inner{display:flex;justify-content:space-between;align-items:center}
-.footer-brand{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--blush);font-weight:700}
-.footer-copy{font-size:.78rem;color:var(--text2)}
-/* Booking Modal */
-.modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);
-display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all .4s;padding:20px}
-.modal-overlay.open{opacity:1;visibility:visible}
-.modal{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:36px;
-max-width:440px;width:100%;position:relative;max-height:90vh;overflow-y:auto}
-.modal-close{position:absolute;top:16px;right:16px;background:none;border:none;color:var(--text2);
-font-size:1.4rem;cursor:pointer;transition:color .3s;padding:4px}
-.modal-close:hover{color:var(--cream)}
-.modal h2{font-size:1.8rem;margin-bottom:8px}
-.modal p{font-size:.88rem;color:var(--text2);margin-bottom:24px}
-.form-group{margin-bottom:16px}
-.form-group label{display:block;font-size:.78rem;color:var(--text2);margin-bottom:6px;font-weight:500}
-.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 16px;background:var(--bg);
-border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--cream);font-size:.88rem;
-font-family:'Manrope',sans-serif;transition:border-color .3s}
-.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--blush)}
-.form-group textarea{resize:vertical;min-height:80px}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.form-submit{width:100%;margin-top:8px}
-.booking-channels{display:flex;gap:10px;margin-top:16px}
-.ch-btn{flex:1;padding:12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:transparent;
-color:var(--text);font-size:.82rem;font-weight:500;cursor:pointer;transition:all .3s;text-align:center;font-family:'Manrope',sans-serif}
-.ch-btn:hover{transform:translateY(-2px)}
-.ch-btn.wa-ch{border-color:#25d366;color:#25d366}
-.ch-btn.wa-ch:hover{background:rgba(37,211,102,.1)}
-.ch-btn.tg-ch{border-color:#2AABEE;color:#2AABEE}
-.ch-btn.tg-ch:hover{background:rgba(42,171,238,.1)}
-.ch-btn.ph-ch{border-color:var(--blush);color:var(--blush)}
-.ch-btn.ph-ch:hover{background:rgba(200,145,154,.1)}
-.success-screen{display:none;text-align:center;padding:20px 0}
-.success-screen.show{display:block}
-.success-icon{font-size:3rem;margin-bottom:12px}
-.success-screen h3{font-size:1.5rem;margin-bottom:8px}
-.success-screen p{color:var(--text2)}
-.form-content.hidden{display:none}
-/* Booking FAB */
-.booking-fab{position:fixed;bottom:24px;right:24px;z-index:90;background:var(--blush);color:var(--bg);
-width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;
-display:flex;align-items:center;justify-content:center;
-box-shadow:0 8px 24px rgba(200,145,154,.4);transition:all .3s}
-.booking-fab:hover{transform:scale(1.1);box-shadow:0 12px 32px rgba(200,145,154,.5)}
-.booking-fab svg{width:24px;height:24px}
-/* Reveal */
-.rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
-.rv.vis{opacity:1;transform:translateY(0)}
-/* Responsive */
-@media(max-width:768px){
-.nav-links{display:none}
-.burger{display:flex}
-.mob-menu{display:flex}
-.hero-content{grid-template-columns:1fr;text-align:center}
-.hero p{margin:0 auto 32px}
-.hero-btns{justify-content:center}
-.hero-visual{margin-top:40px}
-.features-grid{grid-template-columns:1fr 1fr}
-.about-grid{grid-template-columns:1fr}
-.services-grid{grid-template-columns:1fr}
-.promo-card{flex-direction:column;text-align:center}
-.locations-grid{grid-template-columns:1fr}
-.footer-inner{flex-direction:column;gap:12px;text-align:center}
-}
-@media(max-width:480px){
-.features-grid{grid-template-columns:1fr}
-.form-row{grid-template-columns:1fr}
-.hero-stats{grid-template-columns:1fr 1fr}
-}
+:root{--bg:#faf8f5;--bg2:#f2ede8;--bg-dark:#1a1517;--card:#fff;--border:#e8e2dc;--blush:#b8707a;--blush-light:#d4a0a8;--blush-pale:#f5e6e8;--rose:#c8848e;--gold:#b8956a;--nude:#e8d5cc;--text:#2a2325;--text2:#7a7073;--text-light:#a89a9e;--white:#fff;--r:16px;--r-lg:24px;--r-pill:50px;--font-d:'Playfair Display',Georgia,serif;--font-b:'DM Sans',system-ui,sans-serif;--shadow:0 2px 20px rgba(26,21,23,.06);--shadow-lg:0 8px 40px rgba(26,21,23,.1)}
+html{scroll-behavior:smooth}body{font-family:var(--font-b);background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.65;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}.container{max-width:1240px;margin:0 auto;padding:0 28px}h1,h2,h3{font-family:var(--font-d);font-weight:500;letter-spacing:-.02em}h1{font-size:clamp(2.8rem,6vw,5rem);line-height:1.05}h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.12}h3{font-size:clamp(1.2rem,2vw,1.6rem);line-height:1.25}.eyebrow{font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blush)}
+.preloader{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;transition:opacity .8s,visibility .8s}.preloader.done{opacity:0;visibility:hidden;pointer-events:none}.preloader h2{font-family:var(--font-d);font-size:2.2rem;color:var(--blush)}.preloader-line{width:60px;height:2px;background:var(--border);overflow:hidden;border-radius:2px}.preloader-line::after{content:'';display:block;width:100%;height:100%;background:var(--blush);animation:load 1.2s ease infinite}@keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 0;transition:all .4s}nav.scrolled{background:rgba(250,248,245,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 1px 0 var(--border);padding:10px 0}.nav-inner{display:flex;align-items:center;justify-content:space-between}.nav-brand{font-family:var(--font-d);font-size:1.5rem;font-weight:600;color:var(--text)}.nav-brand span{color:var(--blush)}.nav-links{display:flex;align-items:center;gap:28px}.nav-links a{font-size:.82rem;font-weight:500;color:var(--text2);transition:color .3s;position:relative}.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1.5px;background:var(--blush);transition:width .3s}.nav-links a:hover{color:var(--text)}.nav-links a:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-b);font-weight:600;font-size:.82rem;border:none;cursor:pointer;transition:all .3s;letter-spacing:.02em}.btn-fill{background:var(--blush);color:var(--white);padding:11px 26px;border-radius:var(--r-pill)}.btn-fill:hover{background:var(--rose);transform:translateY(-1px);box-shadow:0 6px 20px rgba(184,112,122,.25)}.btn-outline{background:transparent;color:var(--text);padding:11px 26px;border-radius:var(--r-pill);border:1.5px solid var(--border)}.btn-outline:hover{border-color:var(--blush);color:var(--blush)}.btn-text{background:none;padding:0;color:var(--blush);border:none}.btn-text:hover{color:var(--rose)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;background:none;border:none}.burger span{width:22px;height:1.5px;background:var(--text);border-radius:2px;transition:all .3s}.mob-overlay{display:none;position:fixed;inset:0;z-index:99;background:rgba(250,248,245,.97);backdrop-filter:blur(30px);flex-direction:column;align-items:center;justify-content:center;gap:24px;opacity:0;visibility:hidden;transition:all .4s}.mob-overlay.on{opacity:1;visibility:visible}.mob-overlay a{font-family:var(--font-d);font-size:1.6rem;color:var(--text);transition:color .3s}.mob-overlay a:hover{color:var(--blush)}
+.hero{min-height:100vh;display:flex;align-items:center;padding:140px 0 100px;position:relative;overflow:hidden}.hero::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(184,112,122,.08),transparent 70%);pointer-events:none}.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative;z-index:2}.hero h1{margin-bottom:24px}.hero h1 em{font-style:italic;color:var(--blush)}.hero-desc{font-size:1.05rem;color:var(--text2);max-width:460px;margin-bottom:36px;line-height:1.75}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px}.hero-proof{display:flex;gap:32px}.proof-item{text-align:center}.proof-num{font-family:var(--font-d);font-size:1.8rem;font-weight:600;color:var(--text)}.proof-label{font-size:.7rem;color:var(--text2);margin-top:2px;text-transform:uppercase;letter-spacing:.06em}
+.hero-visual{position:relative}.hero-mosaic{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hero-img{border-radius:var(--r-lg);overflow:hidden;aspect-ratio:3/4;background:var(--bg2)}.hero-img:nth-child(2){margin-top:40px}.hero-img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--text-light);background:linear-gradient(135deg,var(--blush-pale),var(--nude))}.hero-float{position:absolute;background:var(--white);border-radius:var(--r);padding:14px 18px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:10px;animation:floatY 4s ease-in-out infinite}.hero-float.f1{bottom:30%;right:-20px;z-index:3}.hero-float.f2{top:20%;left:-20px;z-index:3;animation-delay:-2s}@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}.hero-float-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem}.hero-float-icon.pink{background:var(--blush-pale)}.hero-float-icon.gold{background:rgba(184,149,106,.12)}.hero-float-text{font-size:.78rem;font-weight:600;color:var(--text)}.hero-float-sub{font-size:.65rem;color:var(--text2);margin-top:1px}
+.marquee-wrap{padding:32px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;background:var(--white)}.marquee{display:flex;animation:marquee 30s linear infinite;white-space:nowrap}.marquee span{font-family:var(--font-d);font-size:1.3rem;color:var(--text-light);padding:0 32px;display:flex;align-items:center;gap:16px}.marquee span::before{content:'✦';color:var(--blush);font-size:.7rem}@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.section{padding:100px 0}.section-header{margin-bottom:56px}.section-header.center{text-align:center}.section-header .eyebrow{margin-bottom:12px}.section-header h2{margin-bottom:12px}.section-header p{color:var(--text2);max-width:540px;font-size:.95rem}.section-header.center p{margin:0 auto}
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.feat{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:32px 24px;text-align:center;transition:all .4s}.feat:hover{border-color:var(--blush);transform:translateY(-4px);box-shadow:var(--shadow)}.feat-icon{width:52px;height:52px;border-radius:14px;background:var(--blush-pale);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin:0 auto 16px}.feat h3{font-size:1.05rem;margin-bottom:6px}.feat p{font-size:.82rem;color:var(--text2);line-height:1.55}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}.about-text p{color:var(--text2);margin-bottom:16px;line-height:1.75}.about-highlights{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}.about-hl{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:20px;transition:all .3s}.about-hl:hover{border-color:var(--blush)}.about-hl h4{font-family:var(--font-d);font-size:1.05rem;margin-bottom:4px}.about-hl p{font-size:.75rem;color:var(--text2)}.about-visual{position:relative}.about-img{border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/5;background:linear-gradient(135deg,var(--blush-pale),var(--nude))}.about-badge{position:absolute;bottom:24px;left:24px;background:var(--white);border-radius:var(--r);padding:16px 20px;box-shadow:var(--shadow-lg)}.about-badge-num{font-family:var(--font-d);font-size:2rem;font-weight:600;color:var(--blush)}.about-badge-text{font-size:.72rem;color:var(--text2)}
+.services-section{background:var(--bg-dark);color:var(--white);padding:100px 0}.services-section .eyebrow{color:var(--blush-light)}.services-section h2{color:var(--white)}.services-section p{color:rgba(255,255,255,.5)}.svc-tabs{display:flex;gap:8px;margin-bottom:32px;flex-wrap:wrap}.svc-tab{padding:10px 22px;border-radius:var(--r-pill);font-size:.78rem;font-weight:600;cursor:pointer;transition:all .3s;color:rgba(255,255,255,.5);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);font-family:var(--font-b)}.svc-tab.active,.svc-tab:hover{background:var(--blush);color:var(--white);border-color:var(--blush)}.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.svc-item{display:flex;justify-content:space-between;align-items:flex-start;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:var(--r);padding:20px 24px;transition:all .3s;gap:16px}.svc-item:hover{background:rgba(255,255,255,.07);border-color:rgba(184,112,122,.3);transform:translateX(4px)}.svc-name{font-weight:600;font-size:.88rem;color:rgba(255,255,255,.9);margin-bottom:3px}.svc-desc{font-size:.72rem;color:rgba(255,255,255,.35);line-height:1.5}.svc-price{font-family:var(--font-d);font-size:1.4rem;font-weight:500;color:var(--blush-light);white-space:nowrap;flex-shrink:0}.svc-per{font-size:.6rem;color:rgba(255,255,255,.3);display:block}
+.gallery-scroll{display:flex;gap:16px;overflow-x:auto;padding-bottom:16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}.gallery-scroll::-webkit-scrollbar{height:4px}.gallery-scroll::-webkit-scrollbar-track{background:var(--border)}.gallery-scroll::-webkit-scrollbar-thumb{background:var(--blush);border-radius:4px}.gallery-card{flex-shrink:0;width:280px;scroll-snap-align:start}.gallery-img{width:100%;aspect-ratio:3/4;border-radius:var(--r-lg);overflow:hidden;background:linear-gradient(135deg,var(--blush-pale),var(--nude));margin-bottom:10px;cursor:pointer;transition:transform .3s}.gallery-img:hover{transform:scale(1.02)}.gallery-img-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--blush-light);background:linear-gradient(135deg,var(--blush-pale) 0%,var(--nude) 50%,rgba(184,149,106,.15) 100%)}.gallery-label{font-size:.82rem;font-weight:500;color:var(--text)}.gallery-sub{font-size:.72rem;color:var(--text2)}
+.masters-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}.master-card{text-align:center;transition:all .3s}.master-card:hover{transform:translateY(-4px)}.master-avatar{width:100%;aspect-ratio:3/4;border-radius:var(--r-lg);overflow:hidden;background:linear-gradient(135deg,var(--bg2),var(--blush-pale));margin-bottom:16px;position:relative}.master-avatar-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.5rem}.master-badge{position:absolute;top:12px;right:12px;background:var(--blush);color:var(--white);padding:4px 12px;border-radius:var(--r-pill);font-size:.65rem;font-weight:700}.master-card h3{font-size:1.15rem;margin-bottom:4px}.master-card p{font-size:.78rem;color:var(--text2)}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.review{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:28px;transition:all .3s}.review:hover{border-color:var(--blush);box-shadow:var(--shadow)}.review-stars{color:var(--gold);font-size:.85rem;margin-bottom:12px;letter-spacing:2px}.review-text{font-size:.88rem;color:var(--text2);line-height:1.7;margin-bottom:16px;font-style:italic}.review-author{font-weight:600;font-size:.82rem}.review-meta{font-size:.7rem;color:var(--text-light);margin-top:2px}
+.promo-banner{background:linear-gradient(135deg,var(--blush-pale) 0%,rgba(184,149,106,.12) 50%,var(--blush-pale) 100%);border-radius:var(--r-lg);padding:56px;display:flex;justify-content:space-between;align-items:center;gap:40px;position:relative;overflow:hidden}.promo-content .eyebrow{margin-bottom:12px}.promo-content h2{margin-bottom:12px;font-size:clamp(1.6rem,3vw,2.4rem)}.promo-content p{color:var(--text2);max-width:480px;margin-bottom:20px}.promo-stat{text-align:center;flex-shrink:0}.promo-stat .big{font-family:var(--font-d);font-size:4rem;font-weight:600;color:var(--blush);line-height:1}.promo-stat .sub{font-size:.82rem;color:var(--text2);margin-top:4px}
+.gift-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.gift-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:32px;text-align:center;transition:all .3s;position:relative;overflow:hidden}.gift-card:hover{border-color:var(--blush);transform:translateY(-4px);box-shadow:var(--shadow)}.gift-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blush),var(--gold))}.gift-icon{font-size:2.2rem;margin-bottom:12px}.gift-card h3{font-size:1.2rem;margin-bottom:8px}.gift-card p{font-size:.82rem;color:var(--text2);line-height:1.6;margin-bottom:16px}
+.faq-list{max-width:720px;margin:0 auto}.faq-item{border-bottom:1px solid var(--border);padding:20px 0}.faq-q{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:600;font-size:.95rem;color:var(--text);transition:color .3s}.faq-q:hover{color:var(--blush)}.faq-q svg{width:18px;height:18px;color:var(--text-light);transition:transform .3s;flex-shrink:0}.faq-item.open .faq-q svg{transform:rotate(45deg)}.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s;font-size:.88rem;color:var(--text2);line-height:1.7}.faq-item.open .faq-a{max-height:200px;padding-top:12px}
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.loc-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;transition:all .3s}.loc-card:hover{border-color:var(--blush);box-shadow:var(--shadow)}.loc-map{width:100%;height:200px}.loc-map iframe{width:100%;height:100%;border:0}.loc-body{padding:28px}.loc-badge{display:inline-flex;background:var(--blush-pale);color:var(--blush);padding:4px 12px;border-radius:var(--r-pill);font-size:.65rem;font-weight:700;letter-spacing:.06em;margin-bottom:12px}.loc-card h3{font-size:1.35rem;margin-bottom:12px}.loc-info{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}.loc-row{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--text2)}.loc-row svg{width:16px;height:16px;flex-shrink:0;color:var(--blush)}.loc-btns{display:flex;gap:8px;flex-wrap:wrap}.loc-btn{padding:9px 18px;border-radius:var(--r-pill);font-size:.75rem;font-weight:600;border:1.5px solid var(--border);background:transparent;color:var(--text);cursor:pointer;transition:all .3s;font-family:var(--font-b);display:inline-flex;align-items:center;gap:5px}.loc-btn:hover{border-color:var(--blush);color:var(--blush)}
+.cta-section{background:var(--bg-dark);padding:100px 0;text-align:center}.cta-section .eyebrow{color:var(--blush-light)}.cta-section h2{color:var(--white);margin-bottom:16px;font-size:clamp(2rem,4vw,3rem)}.cta-section p{color:rgba(255,255,255,.5);max-width:500px;margin:0 auto 32px}.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{padding:48px 0;border-top:1px solid var(--border)}.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}.footer-brand{font-family:var(--font-d);font-size:1.5rem;font-weight:600;margin-bottom:8px}.footer-brand span{color:var(--blush)}.footer-desc{font-size:.82rem;color:var(--text2);line-height:1.6}.footer-col h4{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-light);margin-bottom:14px}.footer-col a{display:block;font-size:.85rem;color:var(--text2);margin-bottom:8px;transition:color .3s}.footer-col a:hover{color:var(--blush)}.footer-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:32px;padding-top:24px;border-top:1px solid var(--border)}.footer-copy{font-size:.75rem;color:var(--text-light)}.footer-socials{display:flex;gap:12px}.footer-socials a{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;transition:all .3s;font-size:.8rem}.footer-socials a:hover{border-color:var(--blush);color:var(--blush)}
+.modal-bg{position:fixed;inset:0;z-index:300;background:rgba(26,21,23,.5);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all .4s;padding:20px}.modal-bg.open{opacity:1;visibility:visible}.modal{background:var(--white);border-radius:var(--r-lg);padding:40px;max-width:500px;width:100%;position:relative;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg)}.modal-close{position:absolute;top:16px;right:16px;background:none;border:none;color:var(--text-light);font-size:1.4rem;cursor:pointer;transition:color .3s;padding:4px;line-height:1}.modal-close:hover{color:var(--text)}.modal h2{font-size:1.6rem;margin-bottom:6px}.modal>p{font-size:.88rem;color:var(--text2);margin-bottom:24px}.fg{margin-bottom:14px}.fg label{display:block;font-size:.72rem;font-weight:600;color:var(--text-light);margin-bottom:5px;letter-spacing:.04em;text-transform:uppercase}.fg input,.fg select,.fg textarea{width:100%;padding:11px 16px;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);color:var(--text);font-size:.88rem;font-family:var(--font-b);transition:border-color .3s}.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--blush)}.fg textarea{resize:vertical;min-height:70px}.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-channels{display:flex;gap:8px;margin-top:12px}.ch{flex:1;padding:11px;border-radius:var(--r);border:1.5px solid var(--border);background:transparent;color:var(--text);font-size:.78rem;font-weight:600;cursor:pointer;transition:all .3s;text-align:center;font-family:var(--font-b)}.ch:hover{transform:translateY(-2px)}.ch.wa{border-color:#25d366;color:#25d366}.ch.wa:hover{background:rgba(37,211,102,.06)}.ch.tg{border-color:#2AABEE;color:#2AABEE}.ch.tg:hover{background:rgba(42,171,238,.06)}.ch.ph{border-color:var(--blush);color:var(--blush)}.ch.ph:hover{background:var(--blush-pale)}.modal-success{display:none;text-align:center;padding:20px 0}.modal-success.show{display:block}.form-inner.hidden{display:none}
+.fab{position:fixed;bottom:24px;right:24px;z-index:90;background:var(--blush);color:var(--white);width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(184,112,122,.35);transition:all .3s}.fab:hover{transform:scale(1.08);box-shadow:0 10px 32px rgba(184,112,122,.45)}.fab svg{width:22px;height:22px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.rv.vis{opacity:1;transform:translateY(0)}
+@media(max-width:900px){.nav-links{display:none}.burger{display:flex}.mob-overlay{display:flex}.hero-grid{grid-template-columns:1fr}.hero-visual{display:none}.features-grid{grid-template-columns:1fr 1fr}.about-grid{grid-template-columns:1fr}.about-visual{display:none}.svc-grid{grid-template-columns:1fr}.reviews-grid{grid-template-columns:1fr}.gift-grid{grid-template-columns:1fr}.loc-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.promo-banner{flex-direction:column;text-align:center;padding:36px}}
+@media(max-width:560px){.features-grid{grid-template-columns:1fr}.hero-proof{flex-wrap:wrap;gap:20px}.fg-row{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.masters-grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-
-<!-- Preloader -->
-<div class="preloader" id="loader">
-<div class="preloader-logo">Nails On</div>
-</div>
-
-<!-- Nav -->
-<nav id="nav">
-<a href="#" class="nav-brand">Nails On</a>
-<div class="nav-links">
-<a href="#about">О нас</a>
-<a href="#services">Услуги</a>
-<a href="#locations">Контакты</a>
-<button class="nav-cta" onclick="openBooking()">Записаться</button>
-</div>
-<div class="burger" id="burger" onclick="toggleMob()">
-<span></span><span></span><span></span>
-</div>
-</nav>
-
-<!-- Mobile Menu -->
-<div class="mob-menu" id="mobMenu">
-<a href="#about" onclick="closeMob()">О нас</a>
-<a href="#services" onclick="closeMob()">Услуги</a>
-<a href="#locations" onclick="closeMob()">Контакты</a>
-<button class="btn-primary" onclick="closeMob();openBooking()">Записаться</button>
-</div>
-
-<!-- Hero -->
-<section class="hero">
-<div class="hero-bg">
-<div class="hero-blob b1"></div>
-<div class="hero-blob b2"></div>
-<div class="hero-blob b3"></div>
-</div>
-<div class="container">
-<div class="hero-content">
-<div class="rv">
-<div class="hero-badge">✨ Лучший салон красоты 2023</div>
-<h1>Красота<br>в <em>деталях</em></h1>
-<p>Премиальный ногтевой сервис в Казани. Маникюр, педикюр, подология и массаж — с заботой о каждом клиенте.</p>
-<div class="hero-btns">
-<button class="btn-primary" onclick="openBooking()">Записаться онлайн</button>
-<a href="#services" class="btn-outline">Наши услуги</a>
-</div>
-</div>
-<div class="hero-visual rv">
-<div class="hero-card">
-<div class="hero-card-inner">
-<div class="hero-stats">
-<div class="stat"><div class="stat-num">4.9</div><div class="stat-label">Рейтинг</div></div>
-<div class="stat"><div class="stat-num">180+</div><div class="stat-label">Отзывов</div></div>
-<div class="stat"><div class="stat-num">8.5K</div><div class="stat-label">Подписчиков</div></div>
-<div class="stat"><div class="stat-num">2</div><div class="stat-label">Филиала</div></div>
-</div>
-<div class="hero-tags">
-<span class="hero-tag">💅 Маникюр</span>
-<span class="hero-tag">🦶 Педикюр</span>
-<span class="hero-tag">💆 Массаж</span>
-<span class="hero-tag">🩺 Подология</span>
-<span class="hero-tag">🧴 Своя косметика</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- Features -->
-<section class="features">
-<div class="container">
-<div class="features-grid">
-<div class="feature-card rv">
-<div class="feature-icon">💎</div>
-<h3>Премиум-материалы</h3>
-<p>Работаем с IQ Beauty, OPI и собственной линейкой NAILS ON</p>
-</div>
-<div class="feature-card rv">
-<div class="feature-icon">⏱️</div>
-<h3>Комплексы в 4 руки</h3>
-<p>Маникюр + педикюр одновременно — экономьте своё время</p>
-</div>
-<div class="feature-card rv">
-<div class="feature-icon">🛡️</div>
-<h3>Стерильность</h3>
-<p>Индивидуальная стерилизация инструментов для каждого клиента</p>
-</div>
-<div class="feature-card rv">
-<div class="feature-icon">👨‍👩‍👧</div>
-<h3>Для всех</h3>
-<p>Женский, мужской и детский маникюр — красота для каждого</p>
-</div>
-</div>
-</div>
-</section>
-
-<!-- About -->
-<section class="about" id="about">
-<div class="container">
-<div class="about-grid">
-<div class="rv">
-<div class="about-tag">О салоне</div>
-<h2>Пространство заботы<br>и красоты</h2>
-<p>Nails On — это не просто салон, а место, где каждая деталь создана для вашего комфорта. Мы объединяем профессиональный ногтевой сервис, подологию, массаж и уходовые процедуры.</p>
-<p>Два уютных филиала в центре Казани работают ежедневно с 10:00 до 22:00, чтобы вы могли выбрать удобное время. Записывайтесь онлайн или через мессенджеры.</p>
-<button class="btn-primary" onclick="openBooking()" style="margin-top:8px">Записаться</button>
-</div>
-<div class="about-visual rv">
-<div class="about-box">
-<div class="about-box-icon">✨</div>
-<h4>Укрепление</h4>
-<p>Гелем включено в стоимость маникюра</p>
-</div>
-<div class="about-box">
-<div class="about-box-icon">🌸</div>
-<h4>Японский SPA</h4>
-<p>Кератин и биовоск для здоровых ногтей</p>
-</div>
-<div class="about-box">
-<div class="about-box-icon">🩺</div>
-<h4>Подолог</h4>
-<p>Лечение вросших ногтей и онихолизиса</p>
-</div>
-<div class="about-box">
-<div class="about-box-icon">💆</div>
-<h4>Массаж</h4>
-<p>Расслабляющий уход за руками и ногами</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- Services -->
-<section class="services" id="services">
-<div class="container">
-<div class="section-header rv">
-<div class="section-tag">Услуги и цены</div>
-<h2>Выберите свою процедуру</h2>
-<p>Профессиональный уход за ногтями от стандартного и ТОП-мастеров</p>
-</div>
-<div class="tabs rv" id="tabs"></div>
-<div class="services-grid" id="servicesGrid"></div>
-</div>
-</section>
-
-<!-- Promo -->
-<section class="promo">
-<div class="container">
-<div class="promo-card rv">
-<div>
-<h2>Комплекс в 4 руки 💅✨</h2>
-<p>Маникюр + педикюр одновременно от двух мастеров. Экономьте время без компромиссов — полный уход за 2 часа вместо 4. Доплата за комплекс всего 500 ₽.</p>
-<button class="btn-primary" onclick="openBooking()" style="margin-top:16px">Записаться на комплекс</button>
-</div>
-<div class="promo-price">
-<span class="label">Комплекс от</span>
-<span class="new">7 500 ₽</span>
-<span class="label">маникюр + педикюр</span>
-</div>
-</div>
-</div>
-</section>
-
-<!-- Locations -->
-<section class="locations" id="locations">
-<div class="container">
-<div class="section-header rv">
-<div class="section-tag">Контакты</div>
-<h2>Два филиала в центре Казани</h2>
-<p>Выберите удобный для вас адрес</p>
-</div>
-<div class="locations-grid">
-<div class="location-card rv">
-<div class="location-badge">Филиал 1</div>
-<h3>ул. Карла Маркса, 18</h3>
-<div class="location-info">
-<div class="location-row">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-Ежедневно 10:00 — 22:00
-</div>
-<div class="location-row">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-+7 (987) 181-XX-XX
-</div>
-<div class="location-row">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-По предварительной записи
-</div>
-</div>
-<div class="location-map">
-<iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A&source=constructor&ll=49.117427%2C55.796755&z=16&pt=49.117427%2C55.796755%2Cpm2rdm&lang=ru_RU"></iframe>
-</div>
-<div class="location-btns">
-<a href="https://wa.me/7987181" class="loc-btn wa" target="_blank">WhatsApp</a>
-<a href="https://t.me/" class="loc-btn tg" target="_blank">Telegram</a>
-<a href="https://instagram.com/nails.o.n" class="loc-btn ig" target="_blank">Instagram</a>
-</div>
-</div>
-<div class="location-card rv">
-<div class="location-badge">Филиал 2</div>
-<h3>ул. Чернышевского, 28</h3>
-<div class="location-info">
-<div class="location-row">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-Ежедневно 10:00 — 22:00
-</div>
-<div class="location-row">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-+7 (987) 181-XX-XX
-</div>
-<div class="location-row">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-По предварительной записи
-</div>
-</div>
-<div class="location-map">
-<iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A&source=constructor&ll=49.105395%2C55.789787&z=16&pt=49.105395%2C55.789787%2Cpm2rdm&lang=ru_RU"></iframe>
-</div>
-<div class="location-btns">
-<a href="https://wa.me/7987181" class="loc-btn wa" target="_blank">WhatsApp</a>
-<a href="https://t.me/" class="loc-btn tg" target="_blank">Telegram</a>
-<a href="https://instagram.com/nails.o.n" class="loc-btn ig" target="_blank">Instagram</a>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- Footer -->
-<footer>
-<div class="container">
-<div class="footer-inner">
-<div class="footer-brand">Nails On</div>
-<div class="footer-copy">© 2026 Nails On — Салон красоты, Казань</div>
-</div>
-</div>
-</footer>
-
-<!-- Booking FAB -->
-<button class="booking-fab" onclick="openBooking()" title="Записаться">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-</button>
-
-<!-- Booking Modal -->
-<div class="modal-overlay" id="bookingModal">
-<div class="modal">
-<button class="modal-close" onclick="closeBooking()">&times;</button>
-<div class="form-content" id="bookingForm">
-<h2>Запись онлайн</h2>
-<p>Заполните форму — мы свяжемся для подтверждения</p>
-<div class="form-group">
-<label>Ваше имя</label>
-<input type="text" id="bName" placeholder="Как к вам обращаться">
-</div>
-<div class="form-group">
-<label>Телефон</label>
-<input type="tel" id="bPhone" placeholder="+7 (___) ___-__-__">
-</div>
-<div class="form-row">
-<div class="form-group">
-<label>Дата</label>
-<input type="date" id="bDate">
-</div>
-<div class="form-group">
-<label>Время</label>
-<select id="bTime">
-<option value="">Выберите</option>
-<option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option>
-<option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option>
-<option>18:00</option><option>19:00</option><option>20:00</option><option>21:00</option>
-</select>
-</div>
-</div>
-<div class="form-group">
-<label>Услуга</label>
-<select id="bService">
-<option value="">Выберите услугу</option>
-<option>Маникюр + гель-лак</option>
-<option>Маникюр + френч</option>
-<option>Пилочный маникюр + гель-лак</option>
-<option>Японский SPA маникюр</option>
-<option>Педикюр + покрытие</option>
-<option>Комплекс в 4 руки</option>
-<option>Подология</option>
-<option>Мужской маникюр</option>
-<option>Детский маникюр</option>
-<option>Другое</option>
-</select>
-</div>
-<div class="form-group">
-<label>Филиал</label>
-<select id="bLocation">
-<option>Карла Маркса, 18</option>
-<option>Чернышевского, 28</option>
-</select>
-</div>
-<div class="form-group">
-<label>Пожелания</label>
-<textarea id="bNotes" placeholder="Укажите пожелания или вопросы..."></textarea>
-</div>
-<p style="font-size:.78rem;color:var(--text2);margin-bottom:12px">Или запишитесь через мессенджер:</p>
-<div class="booking-channels">
-<button class="ch-btn wa-ch" onclick="sendWhatsApp()">WhatsApp</button>
-<button class="ch-btn tg-ch" onclick="sendTelegram()">Telegram</button>
-<button class="ch-btn ph-ch" onclick="window.location.href='tel:+79871810000'">Позвонить</button>
-</div>
-</div>
-<div class="success-screen" id="bookingSuccess">
-<div class="success-icon">💅</div>
-<h3>Заявка отправлена!</h3>
-<p>Мы свяжемся с вами для подтверждения записи</p>
-<button class="btn-primary" onclick="closeBooking()" style="margin-top:20px">Закрыть</button>
-</div>
-</div>
-</div>
-
+<div class="preloader" id="loader"><h2>Nails On</h2><div class="preloader-line"></div></div>
+<nav id="nav"><div class="container"><div class="nav-inner"><a href="#" class="nav-brand">Nails <span>On</span></a><div class="nav-links"><a href="#about">О салоне</a><a href="#services">Услуги</a><a href="#gallery">Работы</a><a href="#masters">Мастера</a><a href="#reviews">Отзывы</a><a href="#locations">Контакты</a><button class="btn btn-fill" onclick="openBooking()">Записаться</button></div><button class="burger" id="burger" onclick="toggleMob()"><span></span><span></span><span></span></button></div></div></nav>
+<div class="mob-overlay" id="mobMenu"><a href="#about" onclick="closeMob()">О салоне</a><a href="#services" onclick="closeMob()">Услуги</a><a href="#gallery" onclick="closeMob()">Работы</a><a href="#masters" onclick="closeMob()">Мастера</a><a href="#reviews" onclick="closeMob()">Отзывы</a><a href="#locations" onclick="closeMob()">Контакты</a><button class="btn btn-fill" onclick="closeMob();openBooking()">Записаться</button></div>
+<section class="hero"><div class="container"><div class="hero-grid"><div class="hero-text rv"><p class="eyebrow">Салон красоты в центре Казани</p><h1>Искусство<br>заботы о <em>вас</em></h1><p class="hero-desc">Премиальный ногтевой сервис, подология и массаж. Два филиала в центре города, ежедневно с 10:00 до 22:00.</p><div class="hero-actions"><button class="btn btn-fill" onclick="openBooking()">Записаться онлайн</button><a href="#services" class="btn btn-outline">Услуги и цены</a></div><div class="hero-proof"><div class="proof-item"><div class="proof-num">4.9★</div><div class="proof-label">Рейтинг</div></div><div class="proof-item"><div class="proof-num">180+</div><div class="proof-label">Отзывов</div></div><div class="proof-item"><div class="proof-num">8.5K</div><div class="proof-label">Подписчиков</div></div><div class="proof-item"><div class="proof-num">2023</div><div class="proof-label">Лучший салон</div></div></div></div><div class="hero-visual rv"><div class="hero-mosaic"><div class="hero-img"><div class="hero-img-placeholder">💅</div></div><div class="hero-img"><div class="hero-img-placeholder">✨</div></div></div><div class="hero-float f1"><div class="hero-float-icon pink">💅</div><div><div class="hero-float-text">Маникюр + гель-лак</div><div class="hero-float-sub">от 3 100 ₽</div></div></div><div class="hero-float f2"><div class="hero-float-icon gold">⭐</div><div><div class="hero-float-text">Рейтинг 4.9</div><div class="hero-float-sub">184 оценки на 2GIS</div></div></div></div></div></div></section>
+<div class="marquee-wrap"><div class="marquee"><span>Маникюр</span><span>Педикюр</span><span>Подология</span><span>Массаж</span><span>Японский SPA</span><span>Наращивание</span><span>Френч</span><span>Комплексы в 4 руки</span><span>Детский маникюр</span><span>Мужской маникюр</span><span>Онлайн-запись</span><span>Маникюр</span><span>Педикюр</span><span>Подология</span><span>Массаж</span><span>Японский SPA</span><span>Наращивание</span><span>Френч</span><span>Комплексы в 4 руки</span><span>Детский маникюр</span><span>Мужской маникюр</span><span>Онлайн-запись</span></div></div>
+<section class="section"><div class="container"><div class="features-grid"><div class="feat rv"><div class="feat-icon">💎</div><h3>Премиум-материалы</h3><p>IQ Beauty, OPI и линейка NAILS ON</p></div><div class="feat rv"><div class="feat-icon">⏱️</div><h3>Комплексы в 4 руки</h3><p>Маникюр + педикюр за 2 часа</p></div><div class="feat rv"><div class="feat-icon">🛡️</div><h3>100% стерильность</h3><p>Индивидуальная стерилизация</p></div><div class="feat rv"><div class="feat-icon">🏆</div><h3>Лучший салон 2023</h3><p>Рейтинг 4.9 на 2GIS</p></div></div></div></section>
+<section class="section" id="about" style="background:var(--white)"><div class="container"><div class="about-grid"><div class="about-text rv"><p class="eyebrow">О салоне</p><h2>Больше, чем просто маникюр</h2><p>Nails On — это пространство, где каждая процедура становится ритуалом заботы. Мы сочетаем профессионализм с вниманием к деталям: от подбора материала под вашу ногтевую пластину до SPA-ухода за руками.</p><p>Наша команда объединяет опытных мастеров маникюра, педикюра, подолога и массажиста. Два уютных филиала в центре Казани с парковкой работают ежедневно.</p><div class="about-highlights"><div class="about-hl"><h4>🌸 Укрепление бесплатно</h4><p>Гелем включено в маникюр</p></div><div class="about-hl"><h4>🩺 Подолог</h4><p>Лечение ногтей</p></div><div class="about-hl"><h4>💆 Массаж</h4><p>Расслабляющий уход</p></div></div></div><div class="about-visual rv"><div class="about-img"><div class="hero-img-placeholder" style="font-size:3rem">🏡</div></div><div class="about-badge"><div class="about-badge-num">2</div><div class="about-badge-text">филиала в центре</div></div></div></div></div></section>
+<section class="services-section" id="services"><div class="container"><div class="section-header center rv"><p class="eyebrow">Услуги и цены</p><h2>Выберите процедуру</h2><p>Профессиональный уход от стандартных и ТОП-мастеров</p></div><div class="svc-tabs rv" id="svcTabs"></div><div class="svc-grid" id="svcGrid"></div></div></section>
+<section class="section" id="gallery"><div class="container"><div class="section-header rv" style="display:flex;justify-content:space-between;align-items:flex-end"><div><p class="eyebrow">Портфолио</p><h2>Наши работы</h2></div><a href="https://instagram.com/nails.o.n" target="_blank" class="btn btn-text">Больше в Instagram →</a></div></div><div class="gallery-scroll" style="padding-left:calc((100% - 1240px)/2 + 28px)"><div class="gallery-card"><div class="gallery-img"><div class="gallery-img-ph">💅</div></div><div class="gallery-label">Однотонное покрытие</div><div class="gallery-sub">Классика</div></div><div class="gallery-card"><div class="gallery-img"><div class="gallery-img-ph">🎨</div></div><div class="gallery-label">Дизайн ногтей</div><div class="gallery-sub">Авторский</div></div><div class="gallery-card"><div class="gallery-img"><div class="gallery-img-ph">🇫🇷</div></div><div class="gallery-label">Френч</div><div class="gallery-sub">Классика</div></div><div class="gallery-card"><div class="gallery-img"><div class="gallery-img-ph">🌸</div></div><div class="gallery-label">Японский маникюр</div><div class="gallery-sub">SPA</div></div><div class="gallery-card"><div class="gallery-img"><div class="gallery-img-ph">✨</div></div><div class="gallery-label">Наращивание</div><div class="gallery-sub">Гель</div></div><div class="gallery-card"><div class="gallery-img"><div class="gallery-img-ph">🦶</div></div><div class="gallery-label">Педикюр</div><div class="gallery-sub">Полный</div></div><div class="gallery-card"><div class="gallery-img"><div class="gallery-img-ph">💆</div></div><div class="gallery-label">Массаж рук</div><div class="gallery-sub">SPA-уход</div></div><div class="gallery-card"><div class="gallery-img"><div class="gallery-img-ph">🩺</div></div><div class="gallery-label">Подология</div><div class="gallery-sub">Лечение</div></div></div></section>
+<section class="section" id="masters" style="background:var(--white)"><div class="container"><div class="section-header center rv"><p class="eyebrow">Команда</p><h2>Наши мастера</h2><p>Профессионалы с опытом и любовью к делу</p></div><div class="masters-grid rv"><div class="master-card"><div class="master-avatar"><div class="master-avatar-ph">👩‍🎨</div><div class="master-badge">ТОП</div></div><h3>Алина</h3><p>Маникюр, педикюр</p></div><div class="master-card"><div class="master-avatar"><div class="master-avatar-ph">👩‍🔬</div></div><h3>Марина</h3><p>Маникюр, гель-лак</p></div><div class="master-card"><div class="master-avatar"><div class="master-avatar-ph">👩‍⚕️</div><div class="master-badge">ТОП</div></div><h3>Диана</h3><p>Подолог, маникюр</p></div><div class="master-card"><div class="master-avatar"><div class="master-avatar-ph">💆‍♀️</div></div><h3>Эльвира</h3><p>Педикюр, массаж</p></div><div class="master-card"><div class="master-avatar"><div class="master-avatar-ph">💅</div><div class="master-badge">ТОП</div></div><h3>Камила</h3><p>Наращивание, дизайн</p></div></div></div></section>
+<section class="section" id="reviews"><div class="container"><div class="section-header center rv"><p class="eyebrow">Отзывы</p><h2>Что говорят клиенты</h2></div><div class="reviews-grid rv"><div class="review"><div class="review-stars">★★★★★</div><div class="review-text">«Хожу уже полтора года — везде отличный результат. Стерильность на высшем уровне, приятная атмосфера.»</div><div class="review-author">Динара Н.</div><div class="review-meta">Постоянный клиент</div></div><div class="review"><div class="review-stars">★★★★★</div><div class="review-text">«Комплекс в 4 руки — находка! Маникюр и педикюр за 2 часа. Мастера работают синхронно, результат идеальный.»</div><div class="review-author">Айгуль Х.</div><div class="review-meta">2GIS</div></div><div class="review"><div class="review-stars">★★★★★</div><div class="review-text">«Японский SPA маникюр — ногти стали крепче. Укрепление включено в стоимость, нет скрытых доплат.»</div><div class="review-author">Регина Ф.</div><div class="review-meta">Instagram</div></div><div class="review"><div class="review-stars">★★★★★</div><div class="review-text">«Обратилась к подологу — профессиональный подход, безболезненная процедура, ноготь восстановился полностью.»</div><div class="review-author">Лилия С.</div><div class="review-meta">Яндекс Карты</div></div><div class="review"><div class="review-stars">★★★★★</div><div class="review-text">«Покрытие держится 3 недели без единого скола! Пришла по рекомендации подруги, теперь хожу сама.»</div><div class="review-author">Алсу Г.</div><div class="review-meta">Постоянный клиент</div></div><div class="review"><div class="review-stars">★★★★★</div><div class="review-text">«Водила дочку на детский маникюр — ребёнок в восторге! Мастер нашла подход, всё аккуратно и быстро.»</div><div class="review-author">Карина И.</div><div class="review-meta">2GIS</div></div></div></div></section>
+<section class="section"><div class="container"><div class="promo-banner rv"><div class="promo-content"><p class="eyebrow">Специальное предложение</p><h2>Комплекс в 4 руки</h2><p>Маникюр + педикюр одновременно от двух мастеров. Полный уход за 2 часа. Доплата всего 500 ₽.</p><button class="btn btn-fill" onclick="openBooking()">Записаться на комплекс</button></div><div class="promo-stat"><div class="big">7 500 ₽</div><div class="sub">от / комплекс</div></div></div></div></section>
+<section class="section" style="background:var(--white)"><div class="container"><div class="section-header center rv"><p class="eyebrow">Подарки</p><h2>Сертификаты и косметика</h2></div><div class="gift-grid rv"><div class="gift-card"><div class="gift-icon">🎁</div><h3>Подарочный сертификат</h3><p>На любую сумму — можно использовать на все услуги салона.</p><button class="btn btn-outline" onclick="openBooking()">Заказать</button></div><div class="gift-card"><div class="gift-icon">💝</div><h3>Комплексы со скидкой</h3><p>Маникюр + педикюр + брови = 5 590 ₽. Скидка 10% на окрашивание.</p><button class="btn btn-outline" onclick="openBooking()">Записаться</button></div></div></div></section>
+<section class="section" id="faq"><div class="container"><div class="section-header center rv"><p class="eyebrow">Вопросы</p><h2>Часто спрашивают</h2></div><div class="faq-list rv"><div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Сколько держится покрытие гель-лаком?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div><div class="faq-a">3-4 недели без сколов. Укрепление гелем включено в стоимость.</div></div><div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Что входит в комплекс «в 4 руки»?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div><div class="faq-a">Два мастера одновременно делают маникюр и педикюр. Экономия 2 часа. Доплата 500 ₽.</div></div><div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Что такое пилочный маникюр?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div><div class="faq-a">Обработка кутикулы одноразовыми пилками — без аппарата и режущих инструментов. Безболезненно, с накопительным эффектом.</div></div><div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Есть ли детский маникюр?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div><div class="faq-a">Да! До 10 лет — 1 800 ₽ с покрытием IQ Beauty. С 11 лет — полноценная процедура.</div></div><div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Как записаться?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div><div class="faq-a">Через сайт, WhatsApp, Telegram, Instagram (@nails.o.n), по телефону или YCLIENTS.</div></div><div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Чем ТОП-мастер отличается от стандартного?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div><div class="faq-a">Самые опытные специалисты. Разница 500-600 ₽, все мастера работают на высоком уровне.</div></div></div></div></section>
+<section class="section" id="locations" style="background:var(--white)"><div class="container"><div class="section-header center rv"><p class="eyebrow">Контакты</p><h2>Приходите к нам</h2><p>Два филиала с парковкой в центре Казани</p></div><div class="loc-grid rv"><div class="loc-card"><div class="loc-map"><iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A&source=constructor&ll=49.117427%2C55.796755&z=16&pt=49.117427%2C55.796755%2Cpm2rdm&lang=ru_RU" loading="lazy"></iframe></div><div class="loc-body"><div class="loc-badge">ФИЛИАЛ 1</div><h3>ул. Карла Маркса, 18</h3><div class="loc-info"><div class="loc-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Ежедневно 10:00 — 22:00</div><div class="loc-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>+7 (987) 181-XX-XX</div></div><div class="loc-btns"><a href="https://n371586.yclients.com/" target="_blank" class="loc-btn" style="background:var(--blush);color:#fff;border-color:var(--blush)">Записаться</a><a href="https://wa.me/79871810000" target="_blank" class="loc-btn">WhatsApp</a><a href="https://t.me/nailson_kzn" target="_blank" class="loc-btn">Telegram</a></div></div></div><div class="loc-card"><div class="loc-map"><iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A&source=constructor&ll=49.105395%2C55.789787&z=16&pt=49.105395%2C55.789787%2Cpm2rdm&lang=ru_RU" loading="lazy"></iframe></div><div class="loc-body"><div class="loc-badge">ФИЛИАЛ 2</div><h3>ул. Чернышевского, 28</h3><div class="loc-info"><div class="loc-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Ежедневно 10:00 — 22:00</div><div class="loc-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>+7 (987) 181-XX-XX</div></div><div class="loc-btns"><a href="https://n371586.yclients.com/" target="_blank" class="loc-btn" style="background:var(--blush);color:#fff;border-color:var(--blush)">Записаться</a><a href="https://wa.me/79871810000" target="_blank" class="loc-btn">WhatsApp</a><a href="https://t.me/nailson_kzn" target="_blank" class="loc-btn">Telegram</a></div></div></div></div></div></section>
+<section class="cta-section"><div class="container rv"><p class="eyebrow">Готовы?</p><h2>Запишитесь прямо сейчас</h2><p>Онлайн через сайт, мессенджер или по телефону</p><div class="cta-btns"><button class="btn btn-fill" onclick="openBooking()">Записаться онлайн</button><a href="https://n371586.yclients.com/" target="_blank" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.2)">Через YCLIENTS</a><a href="https://instagram.com/nails.o.n" target="_blank" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.2)">Instagram</a></div></div></section>
+<footer><div class="container"><div class="footer-grid"><div><div class="footer-brand">Nails <span>On</span></div><p class="footer-desc">Премиальный салон красоты в центре Казани. Маникюр, педикюр, подология, массаж.</p></div><div class="footer-col"><h4>Навигация</h4><a href="#about">О салоне</a><a href="#services">Услуги</a><a href="#gallery">Работы</a><a href="#masters">Мастера</a><a href="#reviews">Отзывы</a></div><div class="footer-col"><h4>Услуги</h4><a href="#services">Маникюр</a><a href="#services">Педикюр</a><a href="#services">Подология</a></div><div class="footer-col"><h4>Контакты</h4><a href="tel:+79871810000">+7 (987) 181-XX-XX</a><a href="https://instagram.com/nails.o.n" target="_blank">Instagram</a><a href="https://wa.me/79871810000" target="_blank">WhatsApp</a><a href="https://t.me/nailson_kzn" target="_blank">Telegram</a></div></div><div class="footer-bottom"><div class="footer-copy">© 2026 Nails On — Все права защищены</div><div class="footer-socials"><a href="https://instagram.com/nails.o.n" target="_blank">IG</a><a href="https://wa.me/79871810000" target="_blank">WA</a><a href="https://t.me/nailson_kzn" target="_blank">TG</a></div></div></div></footer>
+<button class="fab" onclick="openBooking()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></button>
+<div class="modal-bg" id="bookingModal"><div class="modal"><button class="modal-close" onclick="closeBooking()">&times;</button><div class="form-inner" id="bkForm"><h2>Запись онлайн</h2><p>Заполните форму или запишитесь через мессенджер</p><div class="fg"><label>Ваше имя</label><input type="text" id="bName" placeholder="Как к вам обращаться"></div><div class="fg"><label>Телефон</label><input type="tel" id="bPhone" placeholder="+7 (___) ___-__-__"></div><div class="fg-row"><div class="fg"><label>Дата</label><input type="date" id="bDate"></div><div class="fg"><label>Время</label><select id="bTime"><option value="">Выберите</option><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option><option>20:00</option><option>21:00</option></select></div></div><div class="fg"><label>Услуга</label><select id="bSvc"><option value="">Выберите услугу</option><option>Маникюр + гель-лак</option><option>Маникюр + френч</option><option>Пилочный маникюр + гель-лак</option><option>Японский SPA маникюр</option><option>Педикюр + покрытие</option><option>Комплекс в 4 руки</option><option>Подология</option><option>Мужской маникюр</option><option>Детский маникюр</option><option>Другое</option></select></div><div class="fg"><label>Филиал</label><select id="bLoc"><option>Карла Маркса, 18</option><option>Чернышевского, 28</option></select></div><div class="fg"><label>Пожелания</label><textarea id="bNotes" placeholder="Дизайн, мастер, пожелания..."></textarea></div><p style="font-size:.72rem;color:var(--text-light);margin:12px 0 8px;font-weight:600;letter-spacing:.04em;text-transform:uppercase">Или запишитесь через:</p><div class="form-channels"><button class="ch wa" onclick="sendWA()">WhatsApp</button><button class="ch tg" onclick="sendTG()">Telegram</button><button class="ch ph" onclick="window.location.href='tel:+79871810000'">Позвонить</button></div><div style="text-align:center;margin-top:16px"><a href="https://n371586.yclients.com/" target="_blank" class="btn btn-text" style="font-size:.82rem">Или через YCLIENTS →</a></div></div><div class="modal-success" id="bkSuccess"><div class="icon" style="font-size:3rem">💅</div><h3 style="font-family:var(--font-d);font-size:1.5rem">Отлично!</h3><p style="color:var(--text2);margin-top:8px">Мы свяжемся с вами для подтверждения</p><button class="btn btn-fill" onclick="closeBooking()" style="margin-top:20px">Закрыть</button></div></div></div>
 <script>
-// Preloader
-window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('loader').classList.add('done'),800)});
-
-// Nav scroll
+window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('loader').classList.add('done'),900)});
 window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60)});
-
-// Mobile menu
-function toggleMob(){
-document.getElementById('burger').classList.toggle('on');
-document.getElementById('mobMenu').classList.toggle('on');
-document.body.style.overflow=document.getElementById('mobMenu').classList.contains('on')?'hidden':'';
-}
-function closeMob(){
-document.getElementById('burger').classList.remove('on');
-document.getElementById('mobMenu').classList.remove('on');
-document.body.style.overflow='';
-}
-
-// Services data
-const services=[
-{cat:'manicure',name:'Маникюр + гель-лак',desc:'Снятие включено, укрепление гелем',price:3100},
-{cat:'manicure',name:'Пилочный маникюр + гель-лак',desc:'Безопасная обработка пилками',price:3300},
-{cat:'manicure',name:'Маникюр + френч',desc:'Снятие включено, укрепление гелем',price:3600},
-{cat:'manicure',name:'Маникюр + обычный лак',desc:'Премиальный лак IQ Beauty',price:3100},
-{cat:'manicure',name:'Японский SPA маникюр',desc:'Кератин, биовоск, SPA-уход',price:2900},
-{cat:'manicure',name:'Маникюр без покрытия',desc:'Снятие включено',price:2400},
-{cat:'manicure',name:'Мужской маникюр',desc:'Без покрытия, деликатная обработка',price:2500},
-{cat:'manicure',name:'Детский маникюр + лак',desc:'До 10 лет, покрытие IQ Beauty',price:1800},
-{cat:'manicure',name:'Пилочный маникюр б/п',desc:'Безопасная обработка пилками',price:2700},
-{cat:'manicure',name:'Пилочный + японское покрытие',desc:'Кератин, биовоск, SPA-уход',price:3200},
-{cat:'top',name:'Маникюр + гель-лак (ТОП)',desc:'От ТОП-мастера',price:3700},
-{cat:'top',name:'Пилочный + гель-лак (ТОП)',desc:'От ТОП-мастера',price:3900},
-{cat:'top',name:'Маникюр + френч (ТОП)',desc:'От ТОП-мастера',price:4200},
-{cat:'top',name:'Маникюр + обычный лак (ТОП)',desc:'От ТОП-мастера',price:3700},
-{cat:'top',name:'Японский SPA (ТОП)',desc:'От ТОП-мастера',price:3500},
-{cat:'top',name:'Маникюр б/п (ТОП)',desc:'От ТОП-мастера',price:3000},
-{cat:'top',name:'Мужской маникюр (ТОП)',desc:'От ТОП-мастера',price:3100},
-{cat:'top',name:'Детский маникюр (ТОП)',desc:'От ТОП-мастера',price:2000},
-{cat:'pedicure',name:'Педикюр + покрытие',desc:'Полный педикюр, снятие включено',price:3700},
-{cat:'pedicure',name:'Педикюр без покрытия',desc:'Полный педикюр, снятие включено',price:3100},
-{cat:'pedicure',name:'Педикюр + покрытие (ТОП)',desc:'От ТОП-мастера',price:4300},
-{cat:'pedicure',name:'Педикюр б/п (ТОП)',desc:'От ТОП-мастера',price:3700},
-{cat:'complex',name:'ТОП + ТОП в 4 руки',desc:'Маникюр + педикюр одновременно',price:8700},
-{cat:'complex',name:'ТОП + стандарт в 4 руки',desc:'Маникюр + педикюр одновременно',price:8100},
-{cat:'complex',name:'Стандарт + ТОП в 4 руки',desc:'Маникюр + педикюр одновременно',price:8100},
-{cat:'complex',name:'Стандарт + стандарт в 4 руки',desc:'Маникюр + педикюр одновременно',price:7500},
-{cat:'other',name:'Восстановление ногтя',desc:'Медицинский гель с антибиотиком',price:200,per:'за ноготь'},
-{cat:'other',name:'Зачистка онихолизиса',desc:'Подологическая обработка',price:500,per:'за ноготь'},
-{cat:'other',name:'Протезирование (3+ ногтей)',desc:'Фиксированная цена',price:3000},
-];
-const cats=[
-{id:'all',name:'Все'},
-{id:'manicure',name:'Маникюр'},
-{id:'top',name:'ТОП мастер'},
-{id:'pedicure',name:'Педикюр'},
-{id:'complex',name:'Комплексы'},
-{id:'other',name:'Подология'},
-];
-let currentCat='all';
-const tabsEl=document.getElementById('tabs');
-const gridEl=document.getElementById('servicesGrid');
-cats.forEach(c=>{
-const t=document.createElement('button');
-t.className='tab'+(c.id==='all'?' active':'');
-t.textContent=c.name;
-t.dataset.cat=c.id;
-t.onclick=()=>{
-document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
-t.classList.add('active');
-currentCat=c.id;
-renderServices();
-};
-tabsEl.appendChild(t);
-});
-function renderServices(){
-const filtered=currentCat==='all'?services:services.filter(s=>s.cat===currentCat);
-gridEl.innerHTML=filtered.map(s=>`
-<div class="service-item">
-<div><div class="service-name">${s.name}</div><div class="service-desc">${s.desc}</div></div>
-<div class="service-price">${s.price.toLocaleString('ru-RU')} ₽${s.per?' <small style="font-size:.6em;color:var(--text2)">/'+s.per+'</small>':''}</div>
-</div>`).join('');
-}
-renderServices();
-
-// Booking
-function openBooking(){
-document.getElementById('bookingModal').classList.add('open');
-document.body.style.overflow='hidden';
-document.getElementById('bookingForm').classList.remove('hidden');
-document.getElementById('bookingSuccess').classList.remove('show');
-const d=document.getElementById('bDate');
-if(d)d.min=new Date().toISOString().split('T')[0];
-}
-function closeBooking(){
-document.getElementById('bookingModal').classList.remove('open');
-document.body.style.overflow='';
-}
+function toggleMob(){document.getElementById('mobMenu').classList.toggle('on');document.body.style.overflow=document.getElementById('mobMenu').classList.contains('on')?'hidden':''}
+function closeMob(){document.getElementById('mobMenu').classList.remove('on');document.body.style.overflow=''}
+const S=[{c:'mani',n:'Маникюр + гель-лак',d:'Укрепление гелем включено, снятие включено',p:3100},{c:'mani',n:'Пилочный маникюр + гель-лак',d:'Безопасная обработка пилками',p:3300},{c:'mani',n:'Маникюр + френч',d:'Укрепление гелем включено',p:3600},{c:'mani',n:'Маникюр + обычный лак',d:'Лак IQ Beauty с биокерамикой',p:3100},{c:'mani',n:'Японский SPA маникюр',d:'Кератин, биовоск, скраб, крем',p:2900},{c:'mani',n:'Маникюр без покрытия',d:'Обработка кутикулы + форма',p:2400},{c:'mani',n:'Мужской маникюр',d:'Деликатная обработка',p:2500},{c:'mani',n:'Детский маникюр + лак',d:'До 10 лет, IQ Beauty',p:1800},{c:'mani',n:'Пилочный без покрытия',d:'Безопасная обработка',p:2700},{c:'mani',n:'Пилочный + японское покрытие',d:'Кератин, биовоск, SPA',p:3200},{c:'top',n:'Маникюр + гель-лак (ТОП)',d:'Укрепление включено',p:3700},{c:'top',n:'Пилочный + гель-лак (ТОП)',d:'Безопасная обработка',p:3900},{c:'top',n:'Маникюр + френч (ТОП)',d:'Укрепление включено',p:4200},{c:'top',n:'Маникюр + обычный лак (ТОП)',d:'Лак IQ Beauty',p:3700},{c:'top',n:'Японский SPA (ТОП)',d:'Полный SPA-уход',p:3500},{c:'top',n:'Маникюр б/п (ТОП)',d:'Без покрытия',p:3000},{c:'top',n:'Мужской маникюр (ТОП)',d:'Деликатная обработка',p:3100},{c:'top',n:'Детский маникюр (ТОП)',d:'До 10 лет',p:2000},{c:'pedi',n:'Педикюр + покрытие',d:'Полный, снятие включено',p:3700},{c:'pedi',n:'Педикюр без покрытия',d:'Полный, снятие включено',p:3100},{c:'pedi',n:'Педикюр + покрытие (ТОП)',d:'От ТОП-мастера',p:4300},{c:'pedi',n:'Педикюр б/п (ТОП)',d:'От ТОП-мастера',p:3700},{c:'compl',n:'ТОП + ТОП в 4 руки',d:'Маникюр + педикюр одновременно',p:8700},{c:'compl',n:'ТОП + стандарт в 4 руки',d:'Маникюр + педикюр одновременно',p:8100},{c:'compl',n:'Стандарт + ТОП в 4 руки',d:'Маникюр + педикюр одновременно',p:8100},{c:'compl',n:'Стандарт + стандарт в 4 руки',d:'Маникюр + педикюр одновременно',p:7500},{c:'podo',n:'Восстановление ногтя',d:'Медицинский гель с антибиотиком',p:200,per:'за ноготь'},{c:'podo',n:'Зачистка онихолизиса',d:'Подологическая обработка',p:500,per:'за ноготь'},{c:'podo',n:'Протезирование (3+ ногтей)',d:'Фиксированная цена',p:3000}];
+const cats=[{id:'all',n:'Все услуги'},{id:'mani',n:'Маникюр'},{id:'top',n:'ТОП мастер'},{id:'pedi',n:'Педикюр'},{id:'compl',n:'Комплексы'},{id:'podo',n:'Подология'}];
+let curCat='all';const tabsEl=document.getElementById('svcTabs'),gridEl=document.getElementById('svcGrid');
+cats.forEach(c=>{const b=document.createElement('button');b.className='svc-tab'+(c.id==='all'?' active':'');b.textContent=c.n;b.onclick=()=>{document.querySelectorAll('.svc-tab').forEach(t=>t.classList.remove('active'));b.classList.add('active');curCat=c.id;renderSvc()};tabsEl.appendChild(b)});
+function renderSvc(){const f=curCat==='all'?S:S.filter(s=>s.c===curCat);gridEl.innerHTML=f.map(s=>'<div class="svc-item"><div><div class="svc-name">'+s.n+'</div><div class="svc-desc">'+s.d+'</div></div><div><div class="svc-price">'+s.p.toLocaleString('ru-RU')+' ₽</div>'+(s.per?'<span class="svc-per">'+s.per+'</span>':'')+'</div></div>').join('')}
+renderSvc();
+function toggleFaq(el){el.parentElement.classList.toggle('open')}
+function openBooking(){document.getElementById('bookingModal').classList.add('open');document.body.style.overflow='hidden';document.getElementById('bkForm').classList.remove('hidden');document.getElementById('bkSuccess').classList.remove('show');const d=document.getElementById('bDate');if(d)d.min=new Date().toISOString().split('T')[0]}
+function closeBooking(){document.getElementById('bookingModal').classList.remove('open');document.body.style.overflow=''}
 document.getElementById('bookingModal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeBooking()});
-
-function getBookingText(){
-const n=document.getElementById('bName').value||'Не указано';
-const p=document.getElementById('bPhone').value||'Не указан';
-const d=document.getElementById('bDate').value||'Не указана';
-const t=document.getElementById('bTime').value||'Не указано';
-const s=document.getElementById('bService').value||'Не указана';
-const l=document.getElementById('bLocation').value;
-const notes=document.getElementById('bNotes').value;
-return`Запись в Nails On%0A%0AИмя: ${n}%0AТелефон: ${p}%0AДата: ${d}%0AВремя: ${t}%0AУслуга: ${s}%0AФилиал: ${l}${notes?'%0AПожелания: '+notes:''}`;
-}
-function sendWhatsApp(){
-window.open('https://wa.me/79871810000?text='+getBookingText(),'_blank');
-document.getElementById('bookingForm').classList.add('hidden');
-document.getElementById('bookingSuccess').classList.add('show');
-}
-function sendTelegram(){
-window.open('https://t.me/nailson_kzn?text='+getBookingText(),'_blank');
-document.getElementById('bookingForm').classList.add('hidden');
-document.getElementById('bookingSuccess').classList.add('show');
-}
-
-// Reveal on scroll
-const obs=new IntersectionObserver(entries=>{
-entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')});
-},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+function bkText(){const n=document.getElementById('bName').value||'-';const p=document.getElementById('bPhone').value||'-';const d=document.getElementById('bDate').value||'-';const t=document.getElementById('bTime').value||'-';const s=document.getElementById('bSvc').value||'-';const l=document.getElementById('bLoc').value;const nt=document.getElementById('bNotes').value;return'Запись в Nails On%0A%0AИмя: '+n+'%0AТелефон: '+p+'%0AДата: '+d+'%0AВремя: '+t+'%0AУслуга: '+s+'%0AФилиал: '+l+(nt?'%0AПожелания: '+nt:'')}
+function sendWA(){window.open('https://wa.me/79871810000?text='+bkText(),'_blank');document.getElementById('bkForm').classList.add('hidden');document.getElementById('bkSuccess').classList.add('show')}
+function sendTG(){window.open('https://t.me/nailson_kzn?text='+bkText(),'_blank');document.getElementById('bkForm').classList.add('hidden');document.getElementById('bkSuccess').classList.add('show')}
+const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('vis')})},{threshold:.1,rootMargin:'0px 0px -30px 0px'});
 document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
 </script>
 </body>
